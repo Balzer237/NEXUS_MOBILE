@@ -3,7 +3,7 @@ import 'package:nexus_mobile1/auther/configuration/urlConfig.dart';
 
 class DioConfig{
   late final Dio _dio;
-  static late final  DioConfig _instance = DioConfig()._internal();
+  static late final  DioConfig _instance = DioConfig._internal();
 
   factory DioConfig ()=>_instance;
   static DioConfig get instance => _instance;

@@ -1,0 +1,5 @@
+enum EntitiesStatus{
+  PENDING,
+  SEND,
+
+}

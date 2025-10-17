@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
 
-void main() {
+void main() async{
+  CheckConnectivity.check();
+  bool isConnected=false;
+  print('Connexion actuelle : ${CheckConnectivity.typeConnectivity}');
   runApp(const MyApp());
 }
 
@@ -13,20 +16,19 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-   bool isConnected=false;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    CheckConnectivity.subscibToConnectionResult();
-
+    CheckConnectivity.subscribeToConnectionResult();
 
   }
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: CheckConnectivity.typeConnectivity,
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -45,7 +47,7 @@ class _MyAppState extends State<MyApp> {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: MyHomePage(title: CheckConnectivity.typeConnectivity),
     );
   }
 }

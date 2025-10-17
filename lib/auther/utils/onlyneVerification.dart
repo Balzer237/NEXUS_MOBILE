@@ -1,45 +1,56 @@
 import 'dart:async';
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 
+class CheckConnectivity {
+  static bool isConnected = false; // pour verifier s'il a activer l'un entre le wifi ou donnees cellulaire
+  static bool connexionIsOk=false; // pour verifier si il a bien des donnees (Mo)
+  static String typeConnectivity = 'None';
 
-class CheckConnectivity{
-  static bool isConnected =false;
-  static late String typeConnectivity;
+  static Future<String> check() async {
+    final connectivityResult = await Connectivity().checkConnectivity();
 
-  static Future<dynamic>  check()async {
-    var connectivityResult =await Connectivity().checkConnectivity();
-
-    switch(connectivityResult){
+    switch (connectivityResult) {
       case ConnectivityResult.wifi:
-        typeConnectivity ='Wifi';
-        isConnected =true;
+        typeConnectivity = 'Wifi';
+        isConnected = true;
         break;
       case ConnectivityResult.mobile:
-        typeConnectivity ='Mobile';
-        isConnected =true;
+        typeConnectivity = 'Mobile';
+        isConnected = true;
         break;
       case ConnectivityResult.vpn:
-        typeConnectivity ='Vpn';
-        isConnected =true;
+        typeConnectivity = 'Vpn';
+        isConnected = true;
         break;
       case ConnectivityResult.none:
-        typeConnectivity ='None';
-        isConnected =false;
+        typeConnectivity = 'None';
+        isConnected = false;
+        break;
+
+      default:
+        typeConnectivity = 'None';
+        isConnected = false;
         break;
     }
+
+    return typeConnectivity;
   }
 
-  static subscibToConnectionResult(){
-    Connectivity().onConnectivityChanged.listen((ConnectivityResult result){
-      if(result == ConnectivityResult.none){
-        print('connected false');
-        isConnected =false;
-      }
-      else {
+  static StreamSubscription<List<ConnectivityResult>> subscribeToConnectionResult() {
+    return Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> results) {
+      if (results.contains(ConnectivityResult.wifi)) {
         isConnected = true;
-        print('connected true');
-      };
-    } as void Function(List<ConnectivityResult> event)?);
+        typeConnectivity = 'Wifi';
+        print('🟢 Connecté via Wi-Fi');
+      } else if (results.contains(ConnectivityResult.mobile)) {
+        isConnected = true;
+        typeConnectivity = 'Mobile';
+        print('🟢 Connecté via données mobiles');
+      } else {
+        isConnected = false;
+        typeConnectivity = 'None';
+      }
+    });
   }
+
 }
