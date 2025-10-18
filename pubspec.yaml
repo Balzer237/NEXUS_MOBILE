@@ -41,7 +41,7 @@ dependencies:
   intl: ^0.18.0
   cached_network_image: ^3.4.1
   connectivity_plus: ^7.0.0
-  objectbox: ^4.0.3
+  objectbox: ^5.0.0
   objectbox_flutter_libs: any
   get: ^4.6.6
 
@@ -54,7 +54,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   build_runner: any
-  objectbox_generator: ^4.0.3
+  objectbox_generator: ^5.0.0
+  source_gen:
+  analyzer:
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

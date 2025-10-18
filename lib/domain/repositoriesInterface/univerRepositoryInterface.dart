@@ -1,30 +1,17 @@
 interface class UniverRepositoryInterface{
-  createUniver(data)async{
-
-  }
-  getAllUniver(data)async{
-
-  }
-  getAllUniverUserJoint(data)async{
-
-  }
-  jointUniver(data)async{
-
-  }
-  leaveUniver(data)async{
-
-  }
-  createProject(data)async{
-
-  }
-  createChapter(data)async*{
-
-  }
+  Future<dynamic> createUniver(data)async{}
+  getAllUniver(data)async{}
+  getAllUniverUserJoint(data)async{}
+  jointUniver(data)async{}
+  leaveUniver(data)async{}
+  createProject(data)async{}
+  createChapter(data)async*{}
   updateProject(data) async {}
   updateChapter(data)async{}
   deleteChapter(data)async{}
   deleteProject(data)async{}
   changeVisibilityProject(data)async{}
+  setVisibilytiUniver(data)async{}
   publierProject(data)async{}
   publierChapter(data)async{}
   abandonnerProject(data)async{}

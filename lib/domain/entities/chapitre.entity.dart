@@ -1,8 +1,6 @@
-// To parse this JSON data, do
-//
-//     final welcome = welcomeFromJson(jsonString);
-
 import 'dart:convert';
+
+import 'package:objectbox/objectbox.dart';
 
 ChapitreEntity welcomeFromJson(String str) => ChapitreEntity.fromJson(json.decode(str));
 
@@ -111,3 +109,4 @@ class Statistique {
     "viewCount": viewCount,
   };
 }
+

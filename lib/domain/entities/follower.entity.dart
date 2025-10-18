@@ -1,45 +1,30 @@
-// To parse this JSON data, do
-//
-//     final welcome = welcomeFromJson(jsonString);
+import 'package:flutter/foundation.dart';
 
-import 'dart:convert';
-
-FollowerEntity welcomeFromJson(String str) => FollowerEntity.fromJson(json.decode(str));
-
-String welcomeToJson(FollowerEntity data) => json.encode(data.toJson());
-
-class FollowerEntity {
+class FollowerEntity{
   String id;
-  String username;
+  String userName;
   String email;
   String state;
-  String bio;
+  String? bio='';
   String level;
 
   FollowerEntity({
-    required this.id,
-    required this.username,
     required this.email,
-    required this.state,
-    required this.bio,
-    required this.level,
-  });
+     this.bio,
+  required this.id,
+  required this.level,
+  required this.state,
+  required this.userName
+});
 
-  factory FollowerEntity.fromJson(Map<String, dynamic> json) => FollowerEntity(
-    id: json["_id"],
-    username: json["username"],
-    email: json["email"],
-    state: json["state"],
-    bio: json["bio"],
-    level: json["level"],
-  );
+  factory FollowerEntity.formJson(Map<String, dynamic> json){
+    return FollowerEntity(
+        email: json['email'],
+        id: json['id'],
+        level: json['level'],
+        state: json['state'],
+        userName: json['username'],
+        bio:json['bio']?json['bio']:'');
+  }
 
-  Map<String, dynamic> toJson() => {
-    "_id": id,
-    "username": username,
-    "email": email,
-    "state": state,
-    "bio": bio,
-    "level": level,
-  };
 }

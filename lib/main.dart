@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
+import 'package:nexus_mobile1/infrastructure/dto.dart';
+import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/dioUserRepositoryImplementation.dart';
 
 void main() async{
   CheckConnectivity.check();
@@ -16,13 +18,15 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+late final DioRepositoryImplementation repositoryImplementation;
+CreateUser user = new CreateUser(bio: 'moi meme', email: "kevinyemeli@gmail.com", password: '12345', username: 'kevin23');
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    repositoryImplementation.createAccount(user);
     CheckConnectivity.subscribeToConnectionResult();
-
   }
   // This widget is the root of your application.
   @override

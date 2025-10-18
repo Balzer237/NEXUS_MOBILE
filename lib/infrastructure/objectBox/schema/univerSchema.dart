@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/univer.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
@@ -17,13 +20,21 @@ class UniverSchema{
   late ToOne<MediaSchema>? baner = ToOne();
   String status;
   String visibility;
-  Object state
+  String storeState
 ;
   String createdBy;
-  Object? rules;
+  String? storeRules;
   DateTime? lastActivityAt;
   DateTime createdAt;
   DateTime updateAt;
+
+  State get statistique=> State.fromJson(jsonDecode(storeState!)) ;
+  set statistique(State value)=> storeState = jsonEncode(value.toJson());
+
+  Rules get rules=> Rules.fromJson(jsonDecode(storeRules!)) ;
+  set rules(Rules value)=> storeRules = jsonEncode(value.toJson());
+
+
 
   UniverSchema({
     required this.name,
@@ -32,9 +43,9 @@ class UniverSchema{
      this.baner,
     required this.status,
     required this.visibility,
-    required this.state,
+    required this.storeState,
     required this.createdBy,
-     this.rules,
+     this.storeRules,
      this.lastActivityAt,
     required this.createdAt,
     required this.updateAt,

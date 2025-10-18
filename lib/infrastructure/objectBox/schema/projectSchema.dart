@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/project.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
@@ -19,15 +22,23 @@ class ProjectSchema{
   String status;
   late MediaSchema? baniere;
   List<dynamic>? collaborators;
-  Object? statistique;
+  String? storeStatistique;
   int chapterCount;
   int completionRate;
   late int gallery;
   DateTime createAt;
   DateTime updateAt;
   dynamic completAt;
-  Object? setting;
+  String? storeSetting;
   bool isLiked;
+
+  Setting get setting=> Setting.fromJson(jsonDecode(storeSetting!)) ;
+  set setting(Setting value)=> storeSetting = jsonEncode(value.toJson());
+
+  Statistique get statistique=> Statistique.fromJson(jsonDecode(storeStatistique!)) ;
+  set statistique(Setting value)=> storeStatistique = jsonEncode(value.toJson());
+
+
 
   ProjectSchema({
     required this.title,
@@ -39,14 +50,14 @@ class ProjectSchema{
       required this.status,
     required this.baniere,
      this.collaborators,
-     this.statistique,
+     this.storeStatistique,
     required this.chapterCount,
     required this.completionRate,
     required this.gallery,
     required this.createAt,
     required this.updateAt,
     required this.completAt,
-     this.setting,
+     this.storeSetting,
     required this.isLiked,
   });
 }
