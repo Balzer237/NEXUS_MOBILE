@@ -23,6 +23,7 @@ class MediaSchema{
   DateTime updateAt;
 
   MediaSchema({
+
     required this.chapterId,
     required this.project,
     required this.uploadedBy,

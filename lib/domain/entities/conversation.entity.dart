@@ -18,9 +18,13 @@ class COnversationEntity {
   String recipientAvatar;
   int recipientReputationScore;
   String recipientLevel;
+  DateTime createdAt;
+  DateTime updatedAt;
 
   COnversationEntity({
     required this.id,
+    required this.createdAt,
+    required this.updatedAt,
     required this.settings,
     required this.messageCount,
     required this.lastActivity,

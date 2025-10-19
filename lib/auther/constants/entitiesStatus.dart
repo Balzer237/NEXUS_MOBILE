@@ -1,4 +1,7 @@
 enum EntitiesStatus{
+  UPDATEPENDING,
+  DELETEPENDING,
+  READPENDING,
   PENDING,
   SEND,
 

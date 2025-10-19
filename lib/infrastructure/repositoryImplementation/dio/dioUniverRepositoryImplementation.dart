@@ -84,7 +84,7 @@ final instanceDio = DioConfig.instance;
       'page': page,
       'limit':limit,
       'searchTerm':searchTerm,
-    }
+    };
     final dio = instanceDio.getDio();
     try{
       final response = await dio.get('univers', queryParameters:body);

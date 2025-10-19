@@ -1,0 +1,4 @@
+enum TypingStatus{
+  TYPING,
+  STOPTYPING,
+}

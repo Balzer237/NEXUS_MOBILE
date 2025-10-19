@@ -94,7 +94,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
   Future<List<FollowerEntity>> getFollower({required String userId}) async{
     final dio = await instanceDio.getDio();
     try{
-      final response = await dio.post(
+      final response = await dio.get(
           '/users/followers/${userId}');
       return response.data.map((f)=>FollowerEntity.formJson(f));
     }on DioException {
@@ -107,7 +107,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
   Future<List<FollowerEntity>> getFollowing({required String userId})async {
     final dio = await instanceDio.getDio();
     try{
-      final response = await dio.post(
+      final response = await dio.get(
           '/users/following/${userId}');
       return response.data.map((f)=>FollowerEntity.formJson(f));
     }on DioException {

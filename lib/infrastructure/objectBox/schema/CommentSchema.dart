@@ -8,7 +8,8 @@ import 'package:objectbox/objectbox.dart';
 @Entity()
 class CommentSchema {
   @Id()
-  int id;
+  int id=0;
+
   EntitiesStatus localStatus = EntitiesStatus.PENDING;
   String? serverId;
 
@@ -23,7 +24,6 @@ class CommentSchema {
   Metric metric;
 
   CommentSchema({
-    required this.id,
     required this.type,
     required this.content,
     required this.author,
