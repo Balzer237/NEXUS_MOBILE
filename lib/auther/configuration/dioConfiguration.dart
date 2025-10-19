@@ -1,16 +1,17 @@
 import 'package:dio/dio.dart';
 import 'package:nexus_mobile1/auther/configuration/urlConfig.dart';
+import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
 
 class DioConfig{
    static late final Dio _dio;
   static late final  DioConfig _instance = DioConfig._internal();
 
-  factory DioConfig ()=>_instance;
   static DioConfig get instance => _instance;
   static Dio get dio=> _dio;
   getDio(){
     return _dio;
   }
+final token = AppSharedPreference.getToken();
 
   DioConfig._internal(){
     _dio = Dio(BaseOptions(
@@ -19,6 +20,7 @@ class DioConfig{
       receiveTimeout: Duration(seconds:30),
       headers: {
         'Content-Type':'application/json',
+        if(token!=null)'Access-Token':'Bearer ${token}'
       }
 
     ));

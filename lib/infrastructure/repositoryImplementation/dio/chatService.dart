@@ -62,7 +62,16 @@ class ChatService implements ChatServiceInterface {
       socket.emit('conversation:leave',{'conversationId':conversationId});
     }
   }
-  Future<List<ConversationSchema>> fetchConversations({ required DateTime startDate, int limit = 20}) async {
+  Stream<List<ConversationSchema>> watchConversations({ required DateTime startDate, int limit = 20}) {
+    final box = objectboxInstance.conversationBox;
+
+    final query = box.query().order(ConversationSchema_.updatedAt, flags: Order.descending);
+    final buildQuery = query;
+    _syncConversations(startDate: startDate,limit: limit); //on recupere ensuit les new data depuis l'api
+    return buildQuery.watch(triggerImmediately:true).map((_)=>buildQuery.build().find());
+  }
+
+  Future<void> _syncConversations({ required DateTime startDate, int limit = 20}) async {
     final box = objectboxInstance.conversationBox;
 
     if (await CheckConnectivity.isConnected) {
@@ -95,9 +104,6 @@ class ChatService implements ChatServiceInterface {
         print('Error fetching conversations: $e');
       }
     }
-
-    final query = box.query().order(ConversationSchema_.updatedAt, flags: Order.descending).build();
-    return query.find();
   }
 
   Future<void> deleteConversation(String conversationId) async {
@@ -118,7 +124,16 @@ class ChatService implements ChatServiceInterface {
   }
 
   /// ---- MESSAGES ----
-  Future<List<MessageSchema>> fetchMessages(String conversationId, { required DateTime before, int? limit = 20}) async {
+  Stream<List<MessageSchema>> watchMessages(String conversationId, { required DateTime before, int? limit = 20}) {
+    final box = objectboxInstance.messageBox;
+
+    final query = box.query(MessageSchema_.conversation.equals(conversationId))
+      ..order(MessageSchema_.createdAt, flags: Order.descending);
+
+    _syncMessages(conversationId,before:before);
+    return query.watch(triggerImmediately: true).map((_)=>query.build().find());
+  }
+  Future<void> _syncMessages(String conversationId, { required DateTime before, int? limit = 20}) async {
     final box = objectboxInstance.messageBox;
 
     if (await CheckConnectivity.isConnected) {
@@ -154,10 +169,6 @@ class ChatService implements ChatServiceInterface {
         print(' Error fetching messages: $e');
       }
     }
-
-    final query = box.query(MessageSchema_.conversation.equals(conversationId))
-      ..order(MessageSchema_.createdAt, flags: Order.descending);
-    return query.build().find();
   }
 
   Future<MessageSchema> sendMessage({

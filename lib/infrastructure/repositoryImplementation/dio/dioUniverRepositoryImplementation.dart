@@ -51,18 +51,18 @@ final instanceDio = DioConfig.instance;
     String?  codeOfConduct,
      String? expertiseLevelREquired}) async{
     final body={
-      createdBy,
-      description,
-      name,
-      codeOfConduct,
-      expertiseLevelREquired
-    }
+      'createdBy':createdBy,
+      'description':description,
+     'name': name,
+      'codeOfConduct':codeOfConduct,
+      'expertiseLevelREquired':expertiseLevelREquired
+    };
     final dio = instanceDio.getDio();
     try{
       final response = await dio.post('univers',body:body);
       return UniverEntity.fromJson(response.data);
     }on DioException{
-
+      throw Exception('');
     }
   }
 
@@ -90,7 +90,7 @@ final instanceDio = DioConfig.instance;
       final response = await dio.get('univers', queryParameters:body);
       return response.data.map((r)=>UniverEntity.fromJson(r)).toList();
     }on DioException{
-
+      throw Exception('');
     }
   }
 
@@ -100,13 +100,13 @@ final instanceDio = DioConfig.instance;
      'page': page,
       'limit':limit,
       'searchField':searchTerm,
-     }
+     };
     final dio = instanceDio.getDio();
     try{
     final response = await dio.get('univers/user/${id}/alljointUniver', queryParameters:body);
     return response.data.map((r)=>UniverEntity.fromJson(r)).toList();
     }on DioException{
-
+    throw Exception('');
     }
   }
 

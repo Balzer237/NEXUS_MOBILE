@@ -1,13 +1,47 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 import 'package:nexus_mobile1/domain/entities/follower.entity.dart';
 import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/domain/repositoriesInterface/userRepositoryInterface.dart';
 import 'package:nexus_mobile1/infrastructure/dto.dart';
+import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
 
 import '../../../auther/configuration/dioConfiguration.dart';
 
 class DioRepositoryImplementation implements UserRepositoryInterface{
   final instanceDio = DioConfig.instance;
+
+  @override
+  loggin({required String email, required String password})async{
+    final dio = instanceDio.getDio();
+    try{
+      final result = await dio.post('/auth-module', body:{'email':email,'password':password});
+      print('le result de connexion ${result}');
+      if(result.statusCode==200){
+        AppSharedPreference.saveToken(token: result.data['token']);
+        AppSharedPreference.saveAllReadyAuth(value: true);
+      }
+      return result.data;
+    }catch(e){
+      print('error');
+    }
+  }
+  loggOut()async{
+    final dio = instanceDio.getDio();
+    try{
+
+      print('dans la deconnexion');
+        AppSharedPreference.removerToken();
+        AppSharedPreference.saveAllReadyAuth(value: false);
+
+      return {'message':true};
+    }catch(e){
+      print('error');
+      return {'message':false};
+    }
+
+  }
+
   @override
   Future<UserEntity> createAccount(CreateUser data) async {
     final dio = await instanceDio.getDio();
@@ -22,22 +56,6 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
   }
 
   @override
-  login({required String email, required String password})async {
-    final data = {
-      'email':email,
-      'password':password
-    };
-    final dio = await instanceDio.getDio();
-    try{
-      final response = await dio.post('/auth-module',body:data);
-      print('log responce ${response}');
-      return response.data;
-    }on DioException {
-      print('error 123');
-    }
-  }
-
-  @override
   updateAvatar({required file, required String userId}) async{
     final dio = await instanceDio.getDio();
     try{
@@ -45,7 +63,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
         'file': await MultipartFile.fromFileSync(file)
       });
       final response = await dio.path('/users/update-avatar',body:formdata,
-      options:Options(headers: {'Content-Type':'multipart/form-date'}),);
+      options:Options(headers: {'Content-Type':'multipart/form-data'}),);
       return response.data;
     }on DioException {
       print('error 123');
