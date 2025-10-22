@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
 import 'package:nexus_mobile1/domain/entities/comment.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/ChatSchema.dart';
@@ -10,18 +12,21 @@ class CommentSchema {
   @Id()
   int id=0;
 
-  EntitiesStatus localStatus = EntitiesStatus.PENDING;
+  String localStatus = EntitiesStatus.PENDING as String;
   String? serverId;
 
   String type;
   String content;
   ToOne<UserSchema> author = ToOne();
   bool isVisible;
-  ToOne<ChapterSchema> chapterId = ToOne();
-  ToOne<ProjectSchema> projectId = ToOne();
+  String? chapterId ;
+  String projectId;
 
+  @Property(type: PropertyType.date)
   DateTime createAt;
-  Metric metric;
+  String? storeMetric;
+  Metric get metric=> Metric.fromJson(jsonDecode(storeMetric!)) ;
+  set metric(Metric value)=> storeMetric = jsonEncode(value.toJson());
 
   CommentSchema({
     required this.type,
@@ -30,6 +35,7 @@ class CommentSchema {
     required this.isVisible,
     required this.projectId,
     required this.createAt,
-    required this.metric,
+     this.storeMetric,
+    this.chapterId,
   });
 }

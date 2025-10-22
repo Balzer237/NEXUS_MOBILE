@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
 import 'package:nexus_mobile1/domain/entities/chapitre.entity.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/projectSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
 @Entity()
@@ -10,16 +12,22 @@ class ChapterSchema {
   @Id()
   int id = 0;
 
-  EntitiesStatus localStatus = EntitiesStatus.PENDING;
+  String localStatus = EntitiesStatus.PENDING as String;
   String? serverId;
   String description;
   String title;
   int mediaCount;
-  String project;
-  String userId;
+  ToOne<ProjectSchema> project =ToOne();
+  ToOne<UserSchema> userId = ToOne();
   String status;
+
+  @Property(type: PropertyType.date)
   DateTime updateAt;
+
+  @Property(type: PropertyType.date)
   DateTime createAt;
+
+  @Property(type: PropertyType.date)
   DateTime publichedAt;
   String? storestatistique;
   String? storeOrganization;
@@ -33,6 +41,7 @@ class ChapterSchema {
   
   
   ChapterSchema({
+
     required this.storestatistique,
     required this.description,
     required this.title,

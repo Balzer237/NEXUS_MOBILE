@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.5.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -37,26 +37,29 @@ dependencies:
   socket_io_client: ^3.1.2
   formz: ^0.8.0
   flutter_form_builder:
-  font_awesome_flutter: ^10.10.0
+  font_awesome_flutter: ^9.2.0
   intl: ^0.18.0
-  cached_network_image: ^3.4.1
+  flutter_screenutil: ^5.9.0
+  cached_network_image:
   connectivity_plus: ^7.0.0
   objectbox:
   objectbox_flutter_libs:
   get: ^4.6.6
   file_picker: ^10.3.3
+  cupertino_icons: ^1.0.8
 
 
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   build_runner:
   objectbox_generator:
+  source_gen:
+  analyzer: 5.13.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

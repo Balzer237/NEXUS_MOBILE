@@ -36,15 +36,21 @@ class CheckConnectivity {
     return typeConnectivity;
   }
 
-  static StreamSubscription<List<ConnectivityResult>> subscribeToConnectionResult() {
+  static StreamSubscription<List<ConnectivityResult>> subscribeToConnectionResult({onReconnexion}) {
     return Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> results) {
       if (results.contains(ConnectivityResult.wifi)) {
         isConnected = true;
         typeConnectivity = 'Wifi';
+        if(onReconnexion){
+          onReconnexion();
+        }
         print('🟢 Connecté via Wi-Fi');
       } else if (results.contains(ConnectivityResult.mobile)) {
         isConnected = true;
         typeConnectivity = 'Mobile';
+        if(onReconnexion){
+          onReconnexion();
+        }
         print('🟢 Connecté via données mobiles');
       } else {
         isConnected = false;

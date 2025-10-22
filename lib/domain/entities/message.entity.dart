@@ -4,6 +4,9 @@
 
 import 'dart:convert';
 
+import 'package:nexus_mobile1/domain/entities/topic.entity.dart';
+import 'package:nexus_mobile1/domain/entities/userEntity.dart';
+
 MessageEntity welcomeFromJson(String str) => MessageEntity.fromJson(json.decode(str));
 
 String welcomeToJson(MessageEntity data) => json.encode(data.toJson());
@@ -11,9 +14,11 @@ String welcomeToJson(MessageEntity data) => json.encode(data.toJson());
 class MessageEntity {
   String id;
   String conversation;
+  String? receiver;
   String content;
   String type;
-  String author;
+  String? topicId;
+  UserEntity author;
   List<dynamic> reactions;
   List<dynamic> attachments;
   String status;
@@ -30,9 +35,11 @@ class MessageEntity {
     required this.reactions,
     required this.attachments,
     required this.status,
-    required this.readBy,
+     required this.readBy,
+    this.receiver,
     required this.createdAt,
     required this.updatedAt,
+    this.topicId
   });
 
   factory MessageEntity.fromJson(Map<String, dynamic> json) => MessageEntity(
@@ -40,11 +47,12 @@ class MessageEntity {
     conversation: json["conversation"],
     content: json["content"],
     type: json["type"],
+    receiver:json['receiver'],
     author: json["author"],
-    reactions: List<dynamic>.from(json["reactions"].map((x) => x)),
-    attachments: List<dynamic>.from(json["attachments"].map((x) => x)),
+    reactions:json["reactions"]!=null? List<dynamic>.from(json["reactions"].map((x) => x)):[],
+    attachments:json["attachments"]!=null? List<dynamic>.from(json["attachments"].map((x) => x)):[],
     status: json["status"],
-    readBy: List<dynamic>.from(json["readBy"].map((x) => x)),
+    readBy:json["readBy"]!=null? List<dynamic>.from(json["readBy"].map((x) => x)):[],
     createdAt: DateTime.parse(json["createdAt"]),
     updatedAt: DateTime.parse(json["updatedAt"]),
   );
@@ -52,6 +60,7 @@ class MessageEntity {
   Map<String, dynamic> toJson() => {
     "id": id,
     "conversation": conversation,
+    "receiver":receiver,
     "content": content,
     "type": type,
     "author": author,
@@ -63,3 +72,4 @@ class MessageEntity {
     "updatedAt": updatedAt.toIso8601String(),
   };
 }
+

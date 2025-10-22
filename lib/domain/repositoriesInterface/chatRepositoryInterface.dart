@@ -1,23 +1,27 @@
 import 'package:nexus_mobile1/domain/entities/message.entity.dart';
+import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
 
 interface class ChatServiceInterface {
+  getAllPendingMessage({required DateTime after,required int limit}){}
+  receivePendingMessageEvent(){}
    onNewMessage() {}
    onTypingEvent(){}
    joinConversation(String conversationId)async{}
    leaveConversation(String conversationId)async{}
   /// ---- CONVERSATIONS ----
   watchConversations({required DateTime startDate, int limit=20}){}
- deleteConversation(String conversationId){}
+  deleteConversation(String conversationId){}
+  getOldMessageOfConversation({required String conversationId,required DateTime before, int? limit=50}){}
 
   /// ---- MESSAGES ----
-   watchMessages(String conversationId, {required DateTime before, int limit = 20}){}
+   watchMessages(String conversationId, {required DateTime after, int limit = 20}){}
   sendMessage({
+    required UserEntity sender,
     required String type,
-    required String senderID,
-    String ?receiverId,
+    String? receiverId,
     String? conversationId,
-    List<MediaSchema>? attachments,
+    List<String>? attachments,
     String? replyTo,
     required String content,
   }){}

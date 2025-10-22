@@ -1,4 +1,6 @@
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/ChatSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/projectSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
 @Entity()
@@ -6,10 +8,10 @@ class MediaSchema{
   @Id()
   int id= 0;
 
-  EntitiesStatus localStatus = EntitiesStatus.PENDING;
+  String localStatus = EntitiesStatus.PENDING as String;
   String? serverId;
-  String chapterId;
-  String project;
+  ToOne<ChapterSchema> chapterId=ToOne();
+  ToOne<ProjectSchema> project =ToOne();
   String uploadedBy;
   String filename;
   String originalName;
@@ -19,7 +21,11 @@ class MediaSchema{
   int size;
   String storagePath;
   String format;
+
+  @Property(type: PropertyType.date)
   DateTime createAt;
+
+  @Property(type: PropertyType.date)
   DateTime updateAt;
 
   MediaSchema({

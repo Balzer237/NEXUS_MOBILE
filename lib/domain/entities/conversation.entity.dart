@@ -11,11 +11,12 @@ String welcomeToJson(COnversationEntity data) => json.encode(data.toJson());
 class COnversationEntity {
   String id;
   Settings settings;
+  bool acceptTopic;
   int messageCount;
   DateTime lastActivity;
   String recipientId;
   String recipientName;
-  String recipientAvatar;
+  Avatar recipientAvatar;
   int recipientReputationScore;
   String recipientLevel;
   DateTime createdAt;
@@ -23,6 +24,7 @@ class COnversationEntity {
 
   COnversationEntity({
     required this.id,
+    required this.acceptTopic,
     required this.createdAt,
     required this.updatedAt,
     required this.settings,
@@ -37,18 +39,22 @@ class COnversationEntity {
 
   factory COnversationEntity.fromJson(Map<String, dynamic> json) => COnversationEntity(
     id: json["_id"],
+      acceptTopic:json['acceptTopic'],
     settings: Settings.fromJson(json["settings"]),
     messageCount: json["messageCount"],
     lastActivity: DateTime.parse(json["lastActivity"]),
     recipientId: json["recipientId"],
     recipientName: json["recipientName"],
-    recipientAvatar: json["recipientAvatar"],
+    recipientAvatar: Avatar.fromJson(json["recipientAvatar"]),
     recipientReputationScore: json["recipientReputation_score"],
     recipientLevel: json["recipientLevel"],
+    createdAt: json['createdAt'],
+    updatedAt: json['updatedAt'],
   );
 
   Map<String, dynamic> toJson() => {
     "_id": id,
+    "acceptTopic":acceptTopic,
     "settings": settings.toJson(),
     "messageCount": messageCount,
     "lastActivity": lastActivity.toIso8601String(),
@@ -61,25 +67,56 @@ class COnversationEntity {
 }
 
 class Settings {
-  bool isPublic;
   bool allowInvites;
   String id;
 
   Settings({
-    required this.isPublic,
     required this.allowInvites,
     required this.id,
   });
 
   factory Settings.fromJson(Map<String, dynamic> json) => Settings(
-    isPublic: json["isPublic"],
     allowInvites: json["allowInvites"],
     id: json["_id"],
   );
 
   Map<String, dynamic> toJson() => {
-    "isPublic": isPublic,
     "allowInvites": allowInvites,
     "_id": id,
   };
+}
+
+class Avatar{
+
+  String filename;
+  String type;
+  String originalName;
+  String size;
+  String storagePath;
+  String format;
+
+  Avatar({
+    required this.type,
+    required this.filename,
+    required this.format,
+    required this.originalName,
+    required this.size,
+    required this.storagePath
+  });
+
+  factory Avatar.fromJson(Map<String,dynamic> json)=>Avatar(type: json['type'],
+      filename: json["filename"],
+      format: json['format'],
+      originalName: json["originalName"],
+      size: json['size'],
+      storagePath: json["storagePath"]);
+
+  Map<String, dynamic> toJson ()=>{
+    'filename':filename,
+    'format':format,
+    'originalName':originalName,
+    'size':size,
+    'storagePath':storagePath
+  };
+
 }

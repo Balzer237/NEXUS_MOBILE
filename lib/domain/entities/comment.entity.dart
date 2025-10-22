@@ -52,6 +52,7 @@ class CommentEntity {
   };
 }
 
+
 class Metric {
   int likeCount;
   int replyCount;

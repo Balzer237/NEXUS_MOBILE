@@ -1,16 +1,18 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:nexus_mobile1/auther/configuration/dioConfiguration.dart';
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
 import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
 import 'package:nexus_mobile1/domain/entities/conversation.entity.dart';
 import 'package:nexus_mobile1/domain/entities/message.entity.dart';
+import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/domain/repositoriesInterface/chatRepositoryInterface.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/objectBoxService.dart';
-import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MessageSchema.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/conversationSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
+import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
+import 'package:nexus_mobile1/objectbox.g.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:nexus_mobile1/auther/configuration/urlConfig.dart';
@@ -48,8 +50,71 @@ class ChatService implements ChatServiceInterface {
     _listenTypingEvents();
   }
 
+  Future<void> getAllPendingMessage({required DateTime after,required int limit})async{
+    final messageBox = objectboxInstance.messageBox;
+    final conversationBox = objectboxInstance.conversationBox;
+    final queryParameter={
+      'after':after,
+      'limit':limit
+    };
+    try{
+      final dio = instanceDio.getDio();
+      print('recuperation des messages');
+      final result = await dio.get('/conversation/pending_message',queryParameters:queryParameter);
+      print('le resultat ${result}');
+      final List<MessageEntity> msg = result.data.map((r)=>MessageEntity.fromJson(r)).toList();
+       List<MessageSchema> finalResult=[];
+      for(MessageEntity m in msg){
+        final newMessageSchema = MessageSchema.fromEntity(m);
+
+        print('je suis le new message ${newMessageSchema}');
+
+        final ConversationSchema? conversation= conversationBox.query(ConversationSchema_.serverId.equals(newMessageSchema.conversation)).build().findFirst();
+        if(conversation!=null){
+          print('la conversation ${conversation}');
+          conversation.lastMessage.target=newMessageSchema;
+        }
+        messageBox.put(newMessageSchema);
+        finalResult.add(newMessageSchema);
+        print('new message ${newMessageSchema}');
+      }
+    }catch(e){
+      throw Exception('error fetching pending message');
+    }
+  }
   /// ---- CONVERSATIONS ----
-  /// 
+ Future<List<MessageSchema>> getOldMessageOfConversation({required String conversationId,required DateTime before, int? limit=50})async{
+    final dio = instanceDio.getDio();
+    final query={
+      'before':before,
+      'limit':limit,
+      'conversationId':conversationId
+    };
+    try{
+      final result = await dio.get('/chat/conversation/oll_message',queryParameters:query);
+      final List<MessageEntity> messages = result.map((m)=>MessageEntity.fromJson(m)).toList();
+      final List<MessageSchema> messageSch=[];
+      for(MessageEntity m in messages){
+        final messageSchema = MessageSchema(
+            localStatus: EntitiesStatus.SEND as String,
+            content: m.content,
+            type: m.type,
+            status: m.status,
+            author: m.author,
+            attachments: m.attachments,
+            readBy: m.readBy,
+            createdAt: m.createdAt,
+            updatedAt: m.updatedAt
+        );
+        messageSchema.serverId = m.id;
+        messageSch.add(messageSchema);
+        objectboxInstance.messageBox.put(messageSchema);
+      }
+      return messageSch;
+    }catch(e){
+      throw Exception('interna error ${e}');
+    }
+  }
   joinConversation(String conversationId)async{
     if (await CheckConnectivity.isConnected){
       print('ideeee ${conversationId}');
@@ -93,10 +158,12 @@ class ChatService implements ChatServiceInterface {
             lastActivity: entity.lastActivity,
             recipientId: entity.recipientId,
             recipientName: entity.recipientName,
-            recipientAvatar: entity.recipientAvatar,
             recipientReputationScore: entity.recipientReputationScore,
             recipientLevel: entity.recipientLevel,
+            acceptTopic: entity.acceptTopic,
           )..serverId = entity.id;
+          schema.recipientAvatar = entity.recipientAvatar;
+          schema.setting = entity.settings;
 
           box.put(schema);
         }
@@ -108,7 +175,7 @@ class ChatService implements ChatServiceInterface {
 
   Future<void> deleteConversation(String conversationId) async {
     final box = objectboxInstance.conversationBox;
-    final query = box.query(ConversationSchema_.serverId.equal(conversationId)).build();
+    final query = box.query(ConversationSchema_.serverId.equals(conversationId)).build();
     final result = query.findFirst();
 
     if (result != null) {
@@ -124,16 +191,38 @@ class ChatService implements ChatServiceInterface {
   }
 
   /// ---- MESSAGES ----
-  Stream<List<MessageSchema>> watchMessages(String conversationId, { required DateTime before, int? limit = 20}) {
+  syncMessage({required DateTime lastSyncDate}){
+  socket.emit('message:sync',{lastSyncDate:lastSyncDate});
+  }
+  void receivePendingMessageEvent() {
+    final box = objectboxInstance.messageBox;
+
+    socket.on('messages:batch', (data) {
+      if (data is List) {
+        for (final msg in data) {
+          final entity = MessageEntity.fromJson(Map<String, dynamic>.from(msg));
+
+          final schema = MessageSchema.fromEntity(entity);
+          box.put(schema);
+        }
+
+        print(' ${data.length} messages batch enregistrés.');
+      } else {
+        print(' Données invalides reçues pour message:batch');
+      }
+    });
+  }
+
+  Stream<List<MessageSchema>> watchMessages(String conversationId, { required DateTime after, int? limit = 20}) {
     final box = objectboxInstance.messageBox;
 
     final query = box.query(MessageSchema_.conversation.equals(conversationId))
       ..order(MessageSchema_.createdAt, flags: Order.descending);
 
-    _syncMessages(conversationId,before:before);
+   // _syncMessages(conversationId,after:after);
     return query.watch(triggerImmediately: true).map((_)=>query.build().find());
   }
-  Future<void> _syncMessages(String conversationId, { required DateTime before, int? limit = 20}) async {
+  Future<void> _syncMessages(String conversationId, { required DateTime after, int? limit = 20}) async {
     final box = objectboxInstance.messageBox;
 
     if (await CheckConnectivity.isConnected) {
@@ -142,26 +231,14 @@ class ChatService implements ChatServiceInterface {
         final queryParams = {
           'limit': limit,
           'conversationId': conversationId,
-          if (before != null) 'before': before.toIso8601String(),
+          if (after != null) 'after': after.toIso8601String(),
         };
-        final result = await dio.get('/messages', queryParameters: queryParams);
+        final result = await dio.get('/caht/user/conversations/pending_message', queryParameters: queryParams);
         final List data = result.data;
 
         for (var json in data) {
           final entity = MessageEntity.fromJson(json);
-          final schema = MessageSchema(
-            conversation: entity.conversation,
-            content: entity.content,
-            type: entity.type,
-            author: entity.author,
-            reactions: entity.reactions,
-            attachments: entity.attachments,
-            status: entity.status,
-            readBy: entity.readBy,
-            createdAt: entity.createdAt,
-            updatedAt: entity.updatedAt,
-            localStatus: EntitiesStatus.SEND as String,
-          )..serverId = entity.id;
+          final schema = MessageSchema.fromEntity(entity);
 
           box.put(schema);
         }
@@ -172,11 +249,11 @@ class ChatService implements ChatServiceInterface {
   }
 
   Future<MessageSchema> sendMessage({
-    required String senderID,
+    required UserEntity sender,
     required String type,
     String? receiverId,
     String? conversationId,
-    List<MediaSchema>? attachments,
+    List<String>? attachments,
     String? replyTo,
     required String content,
   }) async {
@@ -188,21 +265,20 @@ class ChatService implements ChatServiceInterface {
       content: content,
       receiverId: receiverId ??null,
       type: type,
-      author: senderID,
       replyTo:replyTo??replyTo,
-      reactions: [],
-      attachments: attachments ?? [],
-      localStatus: connected ? EntitiesStatus.SEND as String : EntitiesStatus.PENDING as String,
-      readBy: [senderID],
+     localStatus: connected ? EntitiesStatus.SEND as String : EntitiesStatus.PENDING as String,
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );
+    message.author.target = UserSchema.fromEntity(sender);
+    message.readBy.add(ReadBy.fromEntity(sender.id));
+    message.attachments.addAll(attachments!=null?attachments.map((a)=>Attachments.fromEntity(a)):[]);
 
     messageBox.put(message);
 
     if (connected) {
       socket.emit('message:send', {
-        'senderID': senderID,
+        'senderID': sender.id,
         if(receiverId!=null)'receiverId': receiverId,
         if(conversationId!=null)'conversationId': conversationId,
         'content': content,
@@ -216,7 +292,7 @@ class ChatService implements ChatServiceInterface {
 
   Future<void> deleteMessage(String messageId) async {
     final box = objectboxInstance.messageBox;
-    final query = box.query(MessageSchema_.serverId.equal(messageId)).build();
+    final query = box.query(MessageSchema_.serverId.equals(messageId)).build();
     final message = query.findFirst();
 
     if (message == null) return;
@@ -233,7 +309,7 @@ class ChatService implements ChatServiceInterface {
 
   Future<void> editMessage(String messageId, String newContent) async {
     final box = objectboxInstance.messageBox;
-    final query = box.query(MessageSchema_.serverId.equal(messageId)).build();
+    final query = box.query(MessageSchema_.serverId.equals(messageId)).build();
     final message = query.findFirst();
 
     if (message == null) return;
@@ -253,12 +329,12 @@ class ChatService implements ChatServiceInterface {
 
   Future<void> markMessageAsRead(String messageId, String userId) async {
     final box = objectboxInstance.messageBox;
-    final query = box.query(MessageSchema_.serverId.equal(messageId)).build();
+    final query = box.query(MessageSchema_.serverId.equals(messageId)).build();
     final message = query.findFirst();
 
     if (message == null) return;
 
-    if (!message.readBy.contains(userId)) message.readBy.add(userId);
+    if (!message.readBy.contains(userId)) message.readBy.add(ReadBy.fromEntity(userId));
 
     if (await CheckConnectivity.isConnected) {
       socket.emit('message:seen', {'id': messageId});
@@ -274,10 +350,10 @@ class ChatService implements ChatServiceInterface {
   Future<void> handleNetworkReconnect() async {
     final box = objectboxInstance.messageBox;
 
-    final pending = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.PENDING)).build().find();
-    final toDelete = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.DELETEPENDING)).build().find();
-    final toRead = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.READPENDING)).build().find();
-    final toUpdate = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.UPDATEPENDING)).build().find();
+    final pending = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.PENDING as String)).build().find();
+    final toDelete = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.DELETEPENDING as String)).build().find();
+    final toRead = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.READPENDING as String)).build().find();
+    final toUpdate = box.query(MessageSchema_.localStatus.equals(EntitiesStatus.UPDATEPENDING as String)).build().find();
 
     for (var msg in pending) {
       socket.emit('message:send', {
@@ -336,24 +412,12 @@ class ChatService implements ChatServiceInterface {
   void _listenIncomingMessages(){
     socket.on('message:new', (data)  {
       print(' Nouveau message reçu : $data');
+      AppSharedPreference.saveLastMessageDate(lastDate: DateTime.now() as String);
       final entity = MessageEntity.fromJson(data);
       try {
-        final msg = MessageSchema(
-          conversation: entity.conversation,
-          content: entity.content,
-          type: entity.type,
-          author: entity.author,
-          reactions: entity.reactions,
-          attachments: entity.attachments,
-          status: entity.status,
-          readBy: entity.readBy,
-          createdAt: entity.createdAt,
-          updatedAt: entity.updatedAt,
-          localStatus: EntitiesStatus.SEND as String,
-        )..serverId = entity.id;
-
+        final msg = MessageSchema.fromEntity(entity);
         // Sauvegarde locale
-        var exist = objectboxInstance.messageBox.query(MessageSchema_.serverId.equal(msg.id)).build().findFirst();
+        var exist = objectboxInstance.messageBox.query(MessageSchema_.serverId.equals(msg.serverId??'')).build().findFirst();
         if(exist!=null){
           exist = msg;
           objectboxInstance.messageBox.put(exist);

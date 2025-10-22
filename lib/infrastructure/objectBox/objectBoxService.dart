@@ -12,6 +12,8 @@ import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../objectbox.g.dart';
+
 class ObjectBoxService {
    late final Box<UserSchema> usersBox;
    late final Box<ProjectSchema> projectsBox;

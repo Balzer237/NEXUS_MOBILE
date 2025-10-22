@@ -1,0 +1,937 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:939684421480780193",
+      "lastPropertyId": "16:6054352896009409641",
+      "name": "ChapterSchema",
+      "properties": [
+        {
+          "id": "1:907728113197316827",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7116236924751455366",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:3474113915216821817",
+          "name": "description",
+          "type": 9
+        },
+        {
+          "id": "4:966198643900267595",
+          "name": "title",
+          "type": 9
+        },
+        {
+          "id": "5:7798397549783952429",
+          "name": "mediaCount",
+          "type": 6
+        },
+        {
+          "id": "8:1625271045333733970",
+          "name": "status",
+          "type": 9
+        },
+        {
+          "id": "9:1162099376798109329",
+          "name": "updateAt",
+          "type": 10
+        },
+        {
+          "id": "10:3698547691494733770",
+          "name": "createAt",
+          "type": 10
+        },
+        {
+          "id": "11:4015735944294356455",
+          "name": "publichedAt",
+          "type": 10
+        },
+        {
+          "id": "12:2029174680735204749",
+          "name": "storestatistique",
+          "type": 9
+        },
+        {
+          "id": "13:6200981203603598305",
+          "name": "storeOrganization",
+          "type": 9
+        },
+        {
+          "id": "14:7889152413353951120",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "15:9187592094147483706",
+          "name": "projectId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "9:2129159707692770706",
+          "relationTarget": "ProjectSchema"
+        },
+        {
+          "id": "16:6054352896009409641",
+          "name": "userIdId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "10:3132563324071398715",
+          "relationTarget": "UserSchema"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:4678946836981981996",
+      "lastPropertyId": "13:5545406232933883659",
+      "name": "CommentSchema",
+      "properties": [
+        {
+          "id": "1:5142036653082688580",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2613938344344233969",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:4347731568429921733",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "4:3100822331210588680",
+          "name": "content",
+          "type": 9
+        },
+        {
+          "id": "5:8945291737840324499",
+          "name": "authorId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "1:265544420103766237",
+          "relationTarget": "UserSchema"
+        },
+        {
+          "id": "6:3265624668200325304",
+          "name": "isVisible",
+          "type": 1
+        },
+        {
+          "id": "9:5184401998370160581",
+          "name": "createAt",
+          "type": 10
+        },
+        {
+          "id": "10:2438072337347281185",
+          "name": "storeMetric",
+          "type": 9
+        },
+        {
+          "id": "11:708481798723780603",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "12:6361335899520858929",
+          "name": "chapterId",
+          "type": 9
+        },
+        {
+          "id": "13:5545406232933883659",
+          "name": "projectId",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:6801019499272601004",
+      "lastPropertyId": "16:636747305416631145",
+      "name": "ConversationSchema",
+      "properties": [
+        {
+          "id": "1:901153266125237938",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7222706940366487857",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "3:8092736596124640528",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "4:6260728955754184572",
+          "name": "storeSettings",
+          "type": 9
+        },
+        {
+          "id": "5:4281755284165150869",
+          "name": "messageCount",
+          "type": 6
+        },
+        {
+          "id": "6:3995417093396000934",
+          "name": "lastActivity",
+          "type": 10
+        },
+        {
+          "id": "7:1928926430672149362",
+          "name": "recipientId",
+          "type": 9
+        },
+        {
+          "id": "8:7722658925618621372",
+          "name": "recipientName",
+          "type": 9
+        },
+        {
+          "id": "9:6282846524490019191",
+          "name": "lastReadAt",
+          "type": 10
+        },
+        {
+          "id": "10:5654417216076769518",
+          "name": "recipientReputationScore",
+          "type": 6
+        },
+        {
+          "id": "11:6695349041338612137",
+          "name": "recipientLevel",
+          "type": 9
+        },
+        {
+          "id": "12:8146459087553197184",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "13:6360069553416141233",
+          "name": "updatedAt",
+          "type": 10
+        },
+        {
+          "id": "14:6132930531611472646",
+          "name": "acceptTopic",
+          "type": 1
+        },
+        {
+          "id": "15:2176023859036612036",
+          "name": "storagerecipientAvatar",
+          "type": 9
+        },
+        {
+          "id": "16:636747305416631145",
+          "name": "lastMessageId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "6:8279421891068215849",
+          "relationTarget": "MessageSchema"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "4:6714653761744818478",
+      "lastPropertyId": "7:6145515267786469431",
+      "name": "FollowerSchema",
+      "properties": [
+        {
+          "id": "1:6240780611993865306",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2133126823618817673",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:8554154068476051997",
+          "name": "username",
+          "type": 9
+        },
+        {
+          "id": "4:2979816905908212706",
+          "name": "email",
+          "type": 9
+        },
+        {
+          "id": "5:4047924264310147069",
+          "name": "state",
+          "type": 9
+        },
+        {
+          "id": "6:4707365497982837922",
+          "name": "bio",
+          "type": 9
+        },
+        {
+          "id": "7:6145515267786469431",
+          "name": "level",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "5:5255477633097818066",
+      "lastPropertyId": "18:5588995034029820434",
+      "name": "MediaSchema",
+      "properties": [
+        {
+          "id": "1:5782375032086077420",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:6666366367601366053",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "5:9181882376163901737",
+          "name": "uploadedBy",
+          "type": 9
+        },
+        {
+          "id": "6:3702419892379694602",
+          "name": "filename",
+          "type": 9
+        },
+        {
+          "id": "7:6332749545490136286",
+          "name": "originalName",
+          "type": 9
+        },
+        {
+          "id": "8:4788204644797138591",
+          "name": "title",
+          "type": 9
+        },
+        {
+          "id": "9:1187884209958582307",
+          "name": "description",
+          "type": 9
+        },
+        {
+          "id": "10:4730289547856360937",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "11:3623200401509987140",
+          "name": "size",
+          "type": 6
+        },
+        {
+          "id": "12:1312533535079173282",
+          "name": "storagePath",
+          "type": 9
+        },
+        {
+          "id": "13:568383822596569153",
+          "name": "format",
+          "type": 9
+        },
+        {
+          "id": "14:4490045975929887105",
+          "name": "createAt",
+          "type": 10
+        },
+        {
+          "id": "15:376025484460745750",
+          "name": "updateAt",
+          "type": 10
+        },
+        {
+          "id": "16:4503623901259200598",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "17:6309901780110378545",
+          "name": "chapterIdId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "11:5553297319513532696",
+          "relationTarget": "ChapterSchema"
+        },
+        {
+          "id": "18:5588995034029820434",
+          "name": "projectId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "12:6739229599671257500",
+          "relationTarget": "ProjectSchema"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "6:7896488968414926536",
+      "lastPropertyId": "15:2987620130324354653",
+      "name": "MessageSchema",
+      "properties": [
+        {
+          "id": "1:204454302680734795",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7209089305285752135",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "3:3415932849699029675",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "4:7909601217085144829",
+          "name": "replyTo",
+          "type": 9
+        },
+        {
+          "id": "5:2532235004684849416",
+          "name": "conversation",
+          "type": 9
+        },
+        {
+          "id": "6:2352393798325047655",
+          "name": "content",
+          "type": 9
+        },
+        {
+          "id": "7:6810906290064552431",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "9:2557639396159532674",
+          "name": "receiverId",
+          "type": 9
+        },
+        {
+          "id": "10:3002543050877454764",
+          "name": "status",
+          "type": 9
+        },
+        {
+          "id": "11:946138745876044474",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "12:3792717681404230182",
+          "name": "updatedAt",
+          "type": 10
+        },
+        {
+          "id": "14:1464159833548098118",
+          "name": "authorId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "13:82542840979465470",
+          "relationTarget": "UserSchema"
+        },
+        {
+          "id": "15:2987620130324354653",
+          "name": "topicId",
+          "type": 9
+        }
+      ],
+      "relations": [
+        {
+          "id": "1:403791867703958054",
+          "name": "reactions",
+          "targetId": "12:3848752852264623097"
+        },
+        {
+          "id": "2:2395615678310698804",
+          "name": "attachments",
+          "targetId": "11:8828930002070271847"
+        },
+        {
+          "id": "3:3890529047290256024",
+          "name": "readBy",
+          "targetId": "13:6437804337449862312"
+        }
+      ]
+    },
+    {
+      "id": "7:8441336540130183671",
+      "lastPropertyId": "21:554000600084071379",
+      "name": "ProjectSchema",
+      "properties": [
+        {
+          "id": "1:3102379700343480084",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1401072252126795749",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:3770416921733166603",
+          "name": "title",
+          "type": 9
+        },
+        {
+          "id": "4:1215232509355970622",
+          "name": "description",
+          "type": 9
+        },
+        {
+          "id": "5:1339015354770510725",
+          "name": "author",
+          "type": 9
+        },
+        {
+          "id": "6:5318386397820650178",
+          "name": "visibility",
+          "type": 9
+        },
+        {
+          "id": "7:629616461346853352",
+          "name": "univer",
+          "type": 9
+        },
+        {
+          "id": "8:5063790111287910965",
+          "name": "dificulty",
+          "type": 9
+        },
+        {
+          "id": "9:8822953637379488859",
+          "name": "status",
+          "type": 9
+        },
+        {
+          "id": "10:2236466050245647348",
+          "name": "storeStatistique",
+          "type": 9
+        },
+        {
+          "id": "11:1131697052286402799",
+          "name": "chapterCount",
+          "type": 6
+        },
+        {
+          "id": "12:373917176639361939",
+          "name": "completionRate",
+          "type": 6
+        },
+        {
+          "id": "13:243280476583334207",
+          "name": "gallery",
+          "type": 6
+        },
+        {
+          "id": "14:6153073476252169950",
+          "name": "createAt",
+          "type": 10
+        },
+        {
+          "id": "15:4748331071607440057",
+          "name": "updateAt",
+          "type": 10
+        },
+        {
+          "id": "16:8248546896119713239",
+          "name": "storeSetting",
+          "type": 9
+        },
+        {
+          "id": "17:7826962394993136511",
+          "name": "isLiked",
+          "type": 1
+        },
+        {
+          "id": "18:7073269146696341747",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "20:9110073375377930130",
+          "name": "completAt",
+          "type": 10
+        },
+        {
+          "id": "21:554000600084071379",
+          "name": "storageBaniere",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "8:7252195336146885057",
+      "lastPropertyId": "17:9168525270307115470",
+      "name": "UniverSchema",
+      "properties": [
+        {
+          "id": "1:7124751255031234022",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:5464411414763588016",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:1627770467648162180",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "4:5452462991677709746",
+          "name": "description",
+          "type": 9
+        },
+        {
+          "id": "7:2553983121470052805",
+          "name": "status",
+          "type": 9
+        },
+        {
+          "id": "8:4230605267312543026",
+          "name": "visibility",
+          "type": 9
+        },
+        {
+          "id": "9:8332970354446350412",
+          "name": "storeState",
+          "type": 9
+        },
+        {
+          "id": "10:3302855362301532040",
+          "name": "createdBy",
+          "type": 9
+        },
+        {
+          "id": "11:3153307729047847583",
+          "name": "storeRules",
+          "type": 9
+        },
+        {
+          "id": "12:1988038722583416880",
+          "name": "lastActivityAt",
+          "type": 10
+        },
+        {
+          "id": "13:5177936342181510397",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "14:8531491498152000679",
+          "name": "updateAt",
+          "type": 10
+        },
+        {
+          "id": "15:6113651593418683712",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "16:1753036967240176705",
+          "name": "storageLogo",
+          "type": 9
+        },
+        {
+          "id": "17:9168525270307115470",
+          "name": "storageBaner",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "9:4633282900231303651",
+      "lastPropertyId": "24:1587911745613924851",
+      "name": "UserSchema",
+      "properties": [
+        {
+          "id": "1:5101174882615400164",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:674653245550878736",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:6048478001926631678",
+          "name": "username",
+          "type": 9
+        },
+        {
+          "id": "4:3917693270409618633",
+          "name": "email",
+          "type": 9
+        },
+        {
+          "id": "6:8514792318594586124",
+          "name": "password",
+          "type": 9
+        },
+        {
+          "id": "7:1414173937929921064",
+          "name": "state",
+          "type": 9
+        },
+        {
+          "id": "8:1950407057681143850",
+          "name": "bio",
+          "type": 9
+        },
+        {
+          "id": "9:5448042380752982942",
+          "name": "skills",
+          "type": 30
+        },
+        {
+          "id": "10:6996096685613764878",
+          "name": "level",
+          "type": 9
+        },
+        {
+          "id": "11:7067035167611342576",
+          "name": "univerJointNumber",
+          "type": 6
+        },
+        {
+          "id": "12:3994705598757174603",
+          "name": "followerCount",
+          "type": 6
+        },
+        {
+          "id": "13:8451812699011232963",
+          "name": "followingCOunt",
+          "type": 6
+        },
+        {
+          "id": "14:5145526367462608285",
+          "name": "likeTotalCount",
+          "type": 6
+        },
+        {
+          "id": "15:8017039382942657592",
+          "name": "wikiPartisipation",
+          "type": 6
+        },
+        {
+          "id": "16:8636521641625577764",
+          "name": "reputationScore",
+          "type": 6
+        },
+        {
+          "id": "17:4320559373592350475",
+          "name": "projectsCount",
+          "type": 6
+        },
+        {
+          "id": "18:6662170430155509372",
+          "name": "projectActifCount",
+          "type": 6
+        },
+        {
+          "id": "19:685895547287451001",
+          "name": "helpGivenCount",
+          "type": 6
+        },
+        {
+          "id": "20:1521226768936698356",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "21:6476559256906270764",
+          "name": "updatedAt",
+          "type": 10
+        },
+        {
+          "id": "22:2449464919636425449",
+          "name": "lastLogin",
+          "type": 10
+        },
+        {
+          "id": "23:4364546575571874711",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "24:1587911745613924851",
+          "name": "storageAvatarUrl",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "10:5763811292225667856",
+      "lastPropertyId": "8:3606581430045345435",
+      "name": "TopicSchema",
+      "properties": [
+        {
+          "id": "1:7141909946145183041",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7913196248460216904",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:7923337426373146625",
+          "name": "localStatus",
+          "type": 9
+        },
+        {
+          "id": "4:6185142674389810250",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "5:8491337770810500028",
+          "name": "updatedAt",
+          "type": 10
+        },
+        {
+          "id": "7:2511082615749588163",
+          "name": "title",
+          "type": 9
+        },
+        {
+          "id": "8:3606581430045345435",
+          "name": "conversationIdId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "14:5122901492841754901",
+          "relationTarget": "ConversationSchema"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "11:8828930002070271847",
+      "lastPropertyId": "2:1978501889457893847",
+      "name": "Attachments",
+      "properties": [
+        {
+          "id": "1:8255402696454344696",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1978501889457893847",
+          "name": "name",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "12:3848752852264623097",
+      "lastPropertyId": "2:271191758671812093",
+      "name": "Reactions",
+      "properties": [
+        {
+          "id": "1:1185873321909267268",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:271191758671812093",
+          "name": "name",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "13:6437804337449862312",
+      "lastPropertyId": "3:5643878084285099591",
+      "name": "ReadBy",
+      "properties": [
+        {
+          "id": "1:5732161716762584929",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "3:5643878084285099591",
+          "name": "userId",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "13:6437804337449862312",
+  "lastIndexId": "14:5122901492841754901",
+  "lastRelationId": "3:3890529047290256024",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [
+    6243187353033506886,
+    4976536625418467634,
+    1683637110695423932,
+    7547327845203403295,
+    207973287645725009,
+    3232025709004992378
+  ],
+  "retiredPropertyUids": [
+    6234478178741405846,
+    5021056243783013556,
+    2458662566083581154,
+    6821192159317542983,
+    3019331247982020317,
+    6800995322131117077,
+    8940118065598890427,
+    6533109061660999964,
+    8256024698956802102,
+    1323515170824054055,
+    7631654502396247598,
+    6061067114304424952,
+    6834823842461867811,
+    3759803667764825226
+  ],
+  "retiredRelationUids": [],
+  "version": 1
+}

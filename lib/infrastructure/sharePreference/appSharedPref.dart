@@ -11,7 +11,7 @@ class AppSharedPreference{
   }
   static getToken()async{
     final preference =await SharedPreferences.getInstance();
-    await preference.getString(_keyToken);
+    return await preference.getString(_keyToken);
   }
   static removerToken()async{
     final preference =await SharedPreferences.getInstance();
@@ -26,7 +26,7 @@ class AppSharedPreference{
   }
   static getLastMessageDate()async {
     final preference =await SharedPreferences.getInstance();
-    await preference.getString(_keyLastMessage);
+    return await preference.getString(_keyLastMessage);
   }
   static saveAllReadyAuth({required bool value})async {
     final preference =await SharedPreferences.getInstance();
@@ -34,6 +34,6 @@ class AppSharedPreference{
   }
   static getAllReadyAuth()async {
     final preference =await SharedPreferences.getInstance();
-    await preference.getString(_keyAllreadyAuth);
+    return await preference.getString(_keyAllreadyAuth);
   }
 }

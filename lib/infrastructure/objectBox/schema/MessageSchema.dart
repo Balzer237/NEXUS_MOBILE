@@ -1,5 +1,7 @@
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/message.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/conversationSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/topicSchema.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
 import 'package:objectbox/objectbox.dart';
 enum MessageStatus {
@@ -14,32 +16,105 @@ class MessageSchema {
   String localStatus ;
   String? serverId;
   String? replyTo;
+  String? topicId;
 
   String? conversation;
   String content;
   String type;
-  String author;
+  ToOne<UserSchema> author = ToOne();
   String? receiverId;
-  List<dynamic>? reactions;
-  List<dynamic> attachments;
+
+  ToMany<Reactions> reactions = ToMany();
+
+
+  ToMany<Attachments> attachments = ToMany();
   String? status;
-  List<dynamic> readBy;
+  ToMany<ReadBy> readBy =ToMany();
+
+  @Property(type: PropertyType.date)
   DateTime createdAt;
+
+  @Property(type: PropertyType.date)
   DateTime updatedAt;
 
   MessageSchema({
      this.conversation,
     this.replyTo,
+    this.topicId,
     required this.localStatus,
     required this.content,
     required this.type,
-    required this.author,
-     this.reactions,
     this.receiverId,
-    required this.attachments,
      this.status,
-    required this.readBy,
     required this.createdAt,
     required this.updatedAt,
   });
+
+  factory MessageSchema.fromEntity(MessageEntity entity){
+    MessageSchema schema = new  MessageSchema(
+      conversation:entity.conversation,
+      receiverId: entity.receiver,
+      content: entity.content,
+      type: entity.type,
+      status: entity.status,
+      createdAt: entity.createdAt,
+      updatedAt: entity.updatedAt,
+      localStatus: EntitiesStatus.SEND as String, // si c'est une enum
+    );
+
+    schema.author.target = UserSchema.fromEntity( entity.author);
+    schema.readBy.addAll(entity.readBy !=null?entity.readBy.map((r)=>ReadBy.fromEntity(r)):[]);
+    schema.attachments.addAll(entity.attachments.map((a)=>Attachments.fromEntity(a)));
+    schema.serverId=entity.id;
+
+    return schema;
+  }
+}
+
+@Entity()
+class Attachments{
+  @Id()
+  int id=0;
+
+  String name;
+
+  Attachments({
+    required this.name
+  });
+
+  factory Attachments.fromEntity(String e){
+    return Attachments(name: e);
+  }
+}
+
+@Entity()
+class Reactions{
+  @Id()
+  int id=0;
+
+  String name;
+
+  Reactions({
+    required this.name});
+
+  factory Reactions.fromEntity(String e){
+    return Reactions(name: e);
+  }
+
+}
+
+@Entity()
+class ReadBy{
+  @Id()
+  int id=0;
+  String userId;
+
+  ReadBy({
+    required this.userId});
+
+  factory ReadBy.fromEntity(String e){
+    return ReadBy(userId: e);
+  }
+
+
 }

@@ -12,14 +12,14 @@ class ConversationController extends GetxController {
   ConversationController(this.chatService);
 
   /// Initialisation
-  Future<void> loadConversations({bool refresh = false}){}
-  Future<void> refreshConversations(){}
-  Future<void> searchConversations(String query){}
-  Future<void> deleteConversation(String conversationId){}
-
-  /// Actions utilisateur
-  Future<void> openConversation(String conversationId){}
-  Future<void> markAsRead(String conversationId){}
+  // Future<void> loadConversations({bool refresh = false}){}
+  // Future<void> refreshConversations(){}
+  // Future<void> searchConversations(String query){}
+  // Future<void> deleteConversation(String conversationId){}
+  //
+  // /// Actions utilisateur
+  // Future<void> openConversation(String conversationId){}
+  // Future<void> markAsRead(String conversationId){}
 
   /// Temps réel
   void listenToIncomingMessages(){}
