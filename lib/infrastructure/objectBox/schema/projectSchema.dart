@@ -36,18 +36,17 @@ class ProjectSchema{
 
   @Property(type: PropertyType.date)
   DateTime completAt;
-  String? storeSetting;
+
   bool isLiked;
+
+  int allowedCollabararo;
+
+  int commentCount;
+  int likeCount;
+  int shareCount;
+  int viewCount;
  Avatar get baniere =>Avatar.fromJson(jsonDecode(storageBaniere!));
   set baniere(Avatar value)=>storageBaniere =jsonEncode(value.toJson());
-
-  Setting get setting=> Setting.fromJson(jsonDecode(storeSetting!)) ;
-  set setting(Setting value)=> storeSetting = jsonEncode(value.toJson());
-
-  Statistique get statistique=> Statistique.fromJson(jsonDecode(storeStatistique!)) ;
-  set statistique(Statistique value)=> storeStatistique = jsonEncode(value.toJson());
-
-
 
   ProjectSchema({
     required this.title,
@@ -65,7 +64,38 @@ class ProjectSchema{
     required this.createAt,
     required this.updateAt,
     required this.completAt,
-     this.storeSetting,
     required this.isLiked,
+
+    required this.allowedCollabararo,
+
+    required this.commentCount,
+    required this.likeCount,
+    required this.shareCount,
+    required this.viewCount,
   });
+
+  factory ProjectSchema.fronEntity(ProjectEntity entity){
+    ProjectSchema schema = ProjectSchema(
+        title: entity.title,
+        description: entity.description,
+        author: entity.author,
+        visibility: entity.visibility,
+        univer: entity.univer,
+        dificulty: entity.dificulty,
+        status: entity.status,
+        chapterCount: entity.chapterCount,
+        completionRate: entity.completionRate??0,
+        gallery: entity.gallery??0,
+        createAt: entity.createAt,
+        updateAt: entity.updateAt,
+        completAt: entity.completAt,
+        isLiked: entity.isLiked,
+        allowedCollabararo: entity.allowedCollabararo,
+        commentCount: entity.commentCount,
+        likeCount: entity.likeCount,
+        shareCount: entity.shareCount,
+        viewCount: entity.viewCount);
+
+    return schema;
+  }
 }

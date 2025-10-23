@@ -21,10 +21,18 @@ class UniverSchema{
   String? storageBaner ;
   String status;
   String visibility;
-  String storeState
-;
+
+  int numberOfMember;
+  int numberOfProject;
+  int numberOfModerator;
+  int numberOfExpert;
+  int mediaCount;
+
   String createdBy;
   String? storeRules;
+
+  String  expertiseLevelREquired;
+  String codeOfConduct;
 
   @Property(type: PropertyType.date)
   DateTime? lastActivityAt;
@@ -34,12 +42,6 @@ class UniverSchema{
 
   @Property(type: PropertyType.date)
   DateTime updateAt;
-
-  State get statistique=> State.fromJson(jsonDecode(storeState!)) ;
-  set statistique(State value)=> storeState = jsonEncode(value.toJson());
-
-  Rules get rules=> Rules.fromJson(jsonDecode(storeRules!)) ;
-  set rules(Rules value)=> storeRules = jsonEncode(value.toJson());
 
   Avatar get baner =>Avatar.fromJson(jsonDecode(storageBaner!));
   set baner(Avatar value)=>storageBaner =jsonEncode(value.toJson());
@@ -57,12 +59,40 @@ class UniverSchema{
     this.storageLogo,
     required this.status,
     required this.visibility,
-    required this.storeState,
     required this.createdBy,
      this.storeRules,
-     this.lastActivityAt,
+    required this.numberOfMember,
+    required this.numberOfProject,
+    required this.numberOfModerator,
+    required this.numberOfExpert,
+    required this.mediaCount,
+    required this.codeOfConduct,
+    required this.expertiseLevelREquired,
+    required this.lastActivityAt,
     required this.createdAt,
     required this.updateAt,
   });
+
+
+  factory UniverSchema.fromEntity(UniverEntity entity) {
+    UniverSchema  univerSchema=UniverSchema(
+        name: entity.name,
+        description: entity.description,
+        status: entity.status,
+        visibility: entity.visibility,
+        createdBy: entity.createdBy,
+        createdAt: entity.createdAt,
+        updateAt: entity.updateAt,
+      numberOfMember: entity.numberOfMember,
+      numberOfProject: entity.numberOfProject,
+      numberOfModerator: entity.numberOfModerator,
+      numberOfExpert: entity.numberOfExpert,
+      mediaCount: entity.mediaCount,
+      codeOfConduct: '',
+      expertiseLevelREquired: '',
+      lastActivityAt: null,);
+
+    return univerSchema;
+  }
 
 }

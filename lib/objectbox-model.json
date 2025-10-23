@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:939684421480780193",
-      "lastPropertyId": "16:6054352896009409641",
+      "lastPropertyId": "22:4116323025773292313",
       "name": "ChapterSchema",
       "properties": [
         {
@@ -55,11 +55,6 @@
           "type": 10
         },
         {
-          "id": "12:2029174680735204749",
-          "name": "storestatistique",
-          "type": 9
-        },
-        {
           "id": "13:6200981203603598305",
           "name": "storeOrganization",
           "type": 9
@@ -78,19 +73,44 @@
           "relationTarget": "ProjectSchema"
         },
         {
-          "id": "16:6054352896009409641",
-          "name": "userIdId",
+          "id": "17:783304019439964280",
+          "name": "participantId",
           "type": 11,
           "flags": 520,
-          "indexId": "10:3132563324071398715",
+          "indexId": "15:5904362085407778373",
           "relationTarget": "UserSchema"
+        },
+        {
+          "id": "18:2997607470065276869",
+          "name": "order",
+          "type": 6
+        },
+        {
+          "id": "19:7074798628038473561",
+          "name": "commentCount",
+          "type": 6
+        },
+        {
+          "id": "20:1500937357849417090",
+          "name": "likeCount",
+          "type": 6
+        },
+        {
+          "id": "21:6981845368314395739",
+          "name": "shareCount",
+          "type": 6
+        },
+        {
+          "id": "22:4116323025773292313",
+          "name": "viewCount",
+          "type": 6
         }
       ],
       "relations": []
     },
     {
       "id": "2:4678946836981981996",
-      "lastPropertyId": "13:5545406232933883659",
+      "lastPropertyId": "17:5730196065640083717",
       "name": "CommentSchema",
       "properties": [
         {
@@ -133,11 +153,6 @@
           "type": 10
         },
         {
-          "id": "10:2438072337347281185",
-          "name": "storeMetric",
-          "type": 9
-        },
-        {
           "id": "11:708481798723780603",
           "name": "localStatus",
           "type": 9
@@ -151,6 +166,29 @@
           "id": "13:5545406232933883659",
           "name": "projectId",
           "type": 9
+        },
+        {
+          "id": "14:8995743103223553689",
+          "name": "parenCommentId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "16:3024598819141639874",
+          "relationTarget": "CommentSchema"
+        },
+        {
+          "id": "15:1425784829245861953",
+          "name": "likeCount",
+          "type": 6
+        },
+        {
+          "id": "16:3317278386727620055",
+          "name": "replyCount",
+          "type": 6
+        },
+        {
+          "id": "17:5730196065640083717",
+          "name": "isSolution",
+          "type": 1
         }
       ],
       "relations": []
@@ -481,7 +519,7 @@
     },
     {
       "id": "7:8441336540130183671",
-      "lastPropertyId": "21:554000600084071379",
+      "lastPropertyId": "26:6565044179471497566",
       "name": "ProjectSchema",
       "properties": [
         {
@@ -561,11 +599,6 @@
           "type": 10
         },
         {
-          "id": "16:8248546896119713239",
-          "name": "storeSetting",
-          "type": 9
-        },
-        {
           "id": "17:7826962394993136511",
           "name": "isLiked",
           "type": 1
@@ -584,13 +617,38 @@
           "id": "21:554000600084071379",
           "name": "storageBaniere",
           "type": 9
+        },
+        {
+          "id": "22:5818628116203452038",
+          "name": "allowedCollabararo",
+          "type": 6
+        },
+        {
+          "id": "23:8772592313899976218",
+          "name": "commentCount",
+          "type": 6
+        },
+        {
+          "id": "24:622925736235855265",
+          "name": "likeCount",
+          "type": 6
+        },
+        {
+          "id": "25:1456785100452151593",
+          "name": "shareCount",
+          "type": 6
+        },
+        {
+          "id": "26:6565044179471497566",
+          "name": "viewCount",
+          "type": 6
         }
       ],
       "relations": []
     },
     {
       "id": "8:7252195336146885057",
-      "lastPropertyId": "17:9168525270307115470",
+      "lastPropertyId": "24:541665895265847325",
       "name": "UniverSchema",
       "properties": [
         {
@@ -622,11 +680,6 @@
         {
           "id": "8:4230605267312543026",
           "name": "visibility",
-          "type": 9
-        },
-        {
-          "id": "9:8332970354446350412",
-          "name": "storeState",
           "type": 9
         },
         {
@@ -667,6 +720,41 @@
         {
           "id": "17:9168525270307115470",
           "name": "storageBaner",
+          "type": 9
+        },
+        {
+          "id": "18:2169815652385922960",
+          "name": "numberOfMember",
+          "type": 6
+        },
+        {
+          "id": "19:5411326077039782781",
+          "name": "numberOfProject",
+          "type": 6
+        },
+        {
+          "id": "20:3840583948010929986",
+          "name": "numberOfModerator",
+          "type": 6
+        },
+        {
+          "id": "21:1192824823161090673",
+          "name": "numberOfExpert",
+          "type": 6
+        },
+        {
+          "id": "22:2586385513351039080",
+          "name": "mediaCount",
+          "type": 6
+        },
+        {
+          "id": "23:6690654799879636650",
+          "name": "expertiseLevelREquired",
+          "type": 9
+        },
+        {
+          "id": "24:541665895265847325",
+          "name": "codeOfConduct",
           "type": 9
         }
       ],
@@ -899,10 +987,100 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "14:6280608446849716047",
+      "lastPropertyId": "15:7087480433221713969",
+      "name": "ParticipantSchema",
+      "properties": [
+        {
+          "id": "1:2414484293135888624",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8235364163851101398",
+          "name": "serverId",
+          "type": 9
+        },
+        {
+          "id": "3:6790968151695507301",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "4:2851432050354946129",
+          "name": "level",
+          "type": 9
+        },
+        {
+          "id": "5:1706078944285775732",
+          "name": "status",
+          "type": 9
+        },
+        {
+          "id": "6:4217300652033556433",
+          "name": "reputationPoint",
+          "type": 6
+        },
+        {
+          "id": "7:2477842632816849173",
+          "name": "lastActivity",
+          "type": 10
+        },
+        {
+          "id": "8:4974581405290892267",
+          "name": "postCount",
+          "type": 6
+        },
+        {
+          "id": "9:6951088048266769367",
+          "name": "projectCount",
+          "type": 6
+        },
+        {
+          "id": "10:1238134218489741064",
+          "name": "chapterCount",
+          "type": 6
+        },
+        {
+          "id": "11:6363737545702328922",
+          "name": "wikiEditCount",
+          "type": 6
+        },
+        {
+          "id": "12:2894890594218642846",
+          "name": "univerId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "17:1684817470568767107",
+          "relationTarget": "UniverSchema"
+        },
+        {
+          "id": "13:6063802537046956056",
+          "name": "userId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "18:6950994221071042799",
+          "relationTarget": "UserSchema"
+        },
+        {
+          "id": "14:6968365955781723215",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "15:7087480433221713969",
+          "name": "updatedAt",
+          "type": 10
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "13:6437804337449862312",
-  "lastIndexId": "14:5122901492841754901",
+  "lastEntityId": "14:6280608446849716047",
+  "lastIndexId": "18:6950994221071042799",
   "lastRelationId": "3:3890529047290256024",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
@@ -914,7 +1092,8 @@
     1683637110695423932,
     7547327845203403295,
     207973287645725009,
-    3232025709004992378
+    3232025709004992378,
+    3132563324071398715
   ],
   "retiredPropertyUids": [
     6234478178741405846,
@@ -930,7 +1109,12 @@
     7631654502396247598,
     6061067114304424952,
     6834823842461867811,
-    3759803667764825226
+    3759803667764825226,
+    2029174680735204749,
+    6054352896009409641,
+    2438072337347281185,
+    8248546896119713239,
+    8332970354446350412
   ],
   "retiredRelationUids": [],
   "version": 1

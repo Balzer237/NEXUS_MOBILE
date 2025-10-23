@@ -16,9 +16,13 @@ class CommentEntity {
   bool isVisible;
   String projectId;
   DateTime createAt;
-  Metric metric;
+  int likeCount;
+  int replyCount;
+  bool isSolution;
+  CommentEntity? parentComment;
 
   CommentEntity({
+    this.parentComment,
     required this.id,
     required this.type,
     required this.content,
@@ -26,18 +30,23 @@ class CommentEntity {
     required this.isVisible,
     required this.projectId,
     required this.createAt,
-    required this.metric,
+    required this.likeCount,
+    required this.isSolution,
+    required this.replyCount,
   });
 
   factory CommentEntity.fromJson(Map<String, dynamic> json) => CommentEntity(
     id: json["id"],
     type: json["type"],
+    parentComment :json['parentComment'],
     content: json["content"],
     author: json["author"],
     isVisible: json["isVisible"],
     projectId: json["projectId"],
     createAt: DateTime.parse(json["createAt"]),
-    metric: Metric.fromJson(json["metric"]),
+    likeCount:json["likeCount"],
+    isSolution: json['isSolution'],
+      replyCount: json['replyCount']
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,31 +57,10 @@ class CommentEntity {
     "isVisible": isVisible,
     "projectId": projectId,
     "createAt": createAt.toIso8601String(),
-    "metric": metric.toJson(),
+     "likeCount":likeCount,
+   "replyCount":replyCount,
+   "isSolution":isSolution,
   };
 }
 
 
-class Metric {
-  int likeCount;
-  int replyCount;
-  bool isSolution;
-
-  Metric({
-    required this.likeCount,
-    required this.replyCount,
-    required this.isSolution,
-  });
-
-  factory Metric.fromJson(Map<String, dynamic> json) => Metric(
-    likeCount: json["likeCount"],
-    replyCount: json["replyCount"],
-    isSolution: json["isSolution"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "likeCount": likeCount,
-    "replyCount": replyCount,
-    "isSolution": isSolution,
-  };
-}

@@ -17,6 +17,8 @@ class CommentSchema {
 
   String type;
   String content;
+
+  ToOne<CommentSchema> parenComment = ToOne();
   ToOne<UserSchema> author = ToOne();
   bool isVisible;
   String? chapterId ;
@@ -24,9 +26,9 @@ class CommentSchema {
 
   @Property(type: PropertyType.date)
   DateTime createAt;
-  String? storeMetric;
-  Metric get metric=> Metric.fromJson(jsonDecode(storeMetric!)) ;
-  set metric(Metric value)=> storeMetric = jsonEncode(value.toJson());
+  int likeCount;
+  int replyCount;
+  bool isSolution;
 
   CommentSchema({
     required this.type,
@@ -35,7 +37,9 @@ class CommentSchema {
     required this.isVisible,
     required this.projectId,
     required this.createAt,
-     this.storeMetric,
+    required this.likeCount,
+    required this.isSolution,
+    required this.replyCount,
     this.chapterId,
   });
 }

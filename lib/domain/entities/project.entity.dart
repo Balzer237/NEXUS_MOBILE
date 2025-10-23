@@ -20,16 +20,20 @@ class ProjectEntity {
   String dificulty;
   String status;
   late MediaEntity? baniere;
-  List<dynamic>? collaborators;
-  Statistique? statistique;
   int chapterCount;
   int? completionRate;
   late int? gallery;
   DateTime createAt;
   DateTime updateAt;
   dynamic completAt;
-  Setting setting;
   bool isLiked;
+
+  int allowedCollabararo;
+
+  int commentCount;
+  int likeCount;
+  int shareCount;
+  int viewCount;
 
   ProjectEntity({
     required this.id,
@@ -41,16 +45,20 @@ class ProjectEntity {
     required this.dificulty,
     required this.status,
     required this.baniere,
-     this.collaborators,
-     this.statistique,
     required this.chapterCount,
      this.completionRate,
      this.gallery,
     required this.createAt,
     required this.updateAt,
     required this.completAt,
-    required this.setting,
     required this.isLiked,
+
+    required this.allowedCollabararo,
+
+    required this.commentCount,
+    required this.likeCount,
+    required this.shareCount,
+    required this.viewCount,
   });
 
   factory ProjectEntity.fromJson(Map<String, dynamic> json) => ProjectEntity(
@@ -63,16 +71,22 @@ class ProjectEntity {
     dificulty: json["dificulty"],
     status: json["status"],
     baniere: json["baniere"]?MediaEntity.fromJson(json["baniere"]):null,
-    collaborators: json["collaborators"]?List<dynamic>.from(json["collaborators"].map((x) => x)):[],
-    statistique: json["statistique"]?Statistique.fromJson(json["statistique"]):null,
     chapterCount: json["chapterCount"],
     completionRate: json["completionRate"]?json["completionRate"]:null,
     gallery: json["gallery"],
     createAt: DateTime.parse(json["createAt"]),
     updateAt: DateTime.parse(json["updateAt"]),
     completAt: json["completAt"],
-    setting: Setting.fromJson(json["setting"]),
-    isLiked: json["isLiked"],
+   isLiked: json["isLiked"],
+
+    allowedCollabararo:json["allowedCollabararo"],
+
+    commentCount:json['commentCount'],
+     likeCount:json['likeCount'],
+    shareCount:json['shareCount'],
+    viewCount:json['shareCount'],
+
+
   );
 
   Map<String, dynamic> toJson() => {
@@ -85,59 +99,19 @@ class ProjectEntity {
     "dificulty": dificulty,
     "status": status,
     "baniere": baniere?.toJson(),
-    "collaborators": List<dynamic>.from(collaborators!.map((x) => x)),
-    "statistique": statistique!.toJson(),
-    "chapterCount": chapterCount,
+   "chapterCount": chapterCount,
     "completionRate": completionRate,
     "gallery": gallery,
     "createAt": createAt.toIso8601String(),
     "updateAt": updateAt.toIso8601String(),
     "completAt": completAt,
-    "setting": setting.toJson(),
     "isLiked": isLiked,
-  };
-}
 
-class Setting {
-  int allowedCollabararo;
+    "allowedCollabararo":allowedCollabararo,
 
-  Setting({
-    required this.allowedCollabararo,
-  });
-
-  factory Setting.fromJson(Map<String, dynamic> json) => Setting(
-    allowedCollabararo: json["allowedCollabararo"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "allowedCollabararo": allowedCollabararo,
-  };
-}
-
-class Statistique {
-  int commentCount;
-  int likeCount;
-  int shareCount;
-  int viewCount;
-
-  Statistique({
-    required this.commentCount,
-    required this.likeCount,
-    required this.shareCount,
-    required this.viewCount,
-  });
-
-  factory Statistique.fromJson(Map<String, dynamic> json) => Statistique(
-    commentCount: json["commentCount"],
-    likeCount: json["likeCount"],
-    shareCount: json["shareCount"],
-    viewCount: json["viewCount"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "commentCount": commentCount,
-    "likeCount": likeCount,
-    "shareCount": shareCount,
-    "viewCount": viewCount,
+    "commentCount":commentCount,
+    "likeCount":likeCount,
+    "shareCount":shareCount,
+    "viewCount":viewCount,
   };
 }
