@@ -12,6 +12,7 @@ class AppTheme {
 
   // Thème clair
   static final ThemeData lightTheme = ThemeData(
+
     useMaterial3: true,
     brightness: Brightness.light,
     fontFamily: _fontFamily,
@@ -29,7 +30,7 @@ class AppTheme {
 
     // 🧭 AppBar
     appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.white54,
       foregroundColor: _primaryColor,
       elevation: 0,
       //centerTitle: true,
@@ -55,7 +56,7 @@ class AppTheme {
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
         textStyle: const TextStyle(fontWeight: FontWeight.w600),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -67,7 +68,7 @@ class AppTheme {
         foregroundColor: _primaryColor,
         side: const BorderSide(color: _primaryColor),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
       ),
     ),
@@ -84,8 +85,7 @@ class AppTheme {
       filled: true,
       fillColor: Colors.grey.shade100,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
+        borderSide: BorderSide.none
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -97,16 +97,16 @@ class AppTheme {
 
     //  Bottom Navigation
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      landscapeLayout: BottomNavigationBarLandscapeLayout.centered,
+
+      //landscapeLayout: BottomNavigationBarLandscapeLayout.centered,
       selectedItemColor: _primaryColor,
-      unselectedItemColor: Colors.grey,
-      backgroundColor: Colors.white,
-      type: BottomNavigationBarType.fixed,
-      elevation: 10,
+      unselectedItemColor: Colors.black54,
+      backgroundColor: Colors.transparent,
+
     ),
 
     //  Cartes
-    cardTheme: CardThemeData(
+    cardTheme: CardTheme(
       color: Colors.white,
       elevation: 3,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -182,7 +182,7 @@ class AppTheme {
       backgroundColor: Color(0xFF1F2937),
     ),
 
-    cardTheme: CardThemeData(
+    cardTheme: CardTheme(
       color: const Color(0xFF1F2937),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

@@ -3,7 +3,7 @@ import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
 
 interface class ChatServiceInterface {
-  getAllPendingMessage({required DateTime after,required int limit}){}
+  getAllPendingMessage({required DateTime after}){}
   receivePendingMessageEvent(){}
    onNewMessage() {}
    onTypingEvent(){}
@@ -30,7 +30,6 @@ interface class ChatServiceInterface {
   markMessageAsRead(String messageId,String userId){}
 
   /// ---- SYNCHRONISATION ----
-  syncNewMessages(){}
   sendTypingStop(String conversationId){}
   sendTypingStart(String conversationId){}
 

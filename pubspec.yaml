@@ -41,11 +41,10 @@ dependencies:
   intl: ^0.18.0
   flutter_screenutil: ^5.9.0
   cached_network_image:
-  connectivity_plus: ^7.0.0
+  connectivity_plus: ^6.0.3
   objectbox:
   objectbox_flutter_libs:
   get: ^4.6.6
-  file_picker: ^10.3.3
   cupertino_icons: ^1.0.8
 
 

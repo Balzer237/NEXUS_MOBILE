@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
+
 UserEntity welcomeFromJson(String str) => UserEntity.fromJson(json.decode(str));
 
 String welcomeToJson(UserEntity data) => json.encode(data.toJson());
@@ -12,8 +14,7 @@ class UserEntity {
   String id;
   String username;
   String email;
-  String avatarUrl;
-  late String password;
+  AvatarEntity? avatarUrl;
   String state;
   late String bio;
   late List<String> skills;
@@ -35,8 +36,7 @@ class UserEntity {
     required this.id,
     required this.username,
     required this.email,
-    required this.avatarUrl,
-    required this.password,
+     this.avatarUrl,
     required this.state,
     required this.bio,
     required this.skills,
@@ -57,10 +57,9 @@ class UserEntity {
 
   factory UserEntity.fromJson(Map<String, dynamic> json) => UserEntity(
     id: json["id"],
-    username: json["username"],
+    username: json["userName"],
     email: json["email"],
-    avatarUrl: json["avatar_url"]??null,
-    password: json["password"],
+    avatarUrl:json["avatar"]!=null? AvatarEntity.fromJson(json["avatar"]):null,
     state: json["state"],
     bio: json["bio"]??null,
     skills: List<String>.from(json["skills"].map((x) => x))??[],
@@ -74,17 +73,16 @@ class UserEntity {
     projectsCount: json["projects_count"],
     projectActifCount: json["projectActif_count"],
     helpGivenCount: json["help_given_count"],
-    createdAt: DateTime.parse(json["created_at"]),
-    updatedAt: DateTime.parse(json["updated_at"]),
+    createdAt: DateTime.parse(json["createdAt"]),
+    updatedAt: DateTime.parse(json["updatedAt"]),
     lastLogin: DateTime.parse(json["last_login"]),
   );
 
   Map<String, dynamic> toJson() => {
     "id": id,
-    "username": username,
+    "userName": username,
     "email": email,
-    "avatar_url": avatarUrl,
-    "password": password,
+    "avatar": avatarUrl?.toJson(),
     "state": state,
     "bio": bio,
     "skills": List<dynamic>.from(skills.map((x) => x)),
@@ -98,8 +96,8 @@ class UserEntity {
     "projects_count": projectsCount,
     "projectActif_count": projectActifCount,
     "help_given_count": helpGivenCount,
-    "created_at": createdAt.toIso8601String(),
-    "updated_at": updatedAt.toIso8601String(),
+    "createdAt": createdAt.toIso8601String(),
+    "updatedAt": updatedAt.toIso8601String(),
     "last_login": lastLogin.toIso8601String(),
   };
 }

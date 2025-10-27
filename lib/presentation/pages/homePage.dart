@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_mobile1/auther/constants/appInfo.dart';
 import 'package:nexus_mobile1/presentation/pages/echange.dart';
-import 'package:nexus_mobile1/presentation/pages/profil.dart';
+import 'package:nexus_mobile1/presentation/pages/setting.dart';
 import 'package:nexus_mobile1/presentation/pages/univers.dart';
 import 'package:nexus_mobile1/presentation/widgets/global/bottomNavigationBar.dart';
 
@@ -17,26 +16,24 @@ class _MyHomePageState extends State<MyHomePage> {
 final AllPages=[
   Univers(),
   Echange(),
-  Profil(),
+  Setting(),
 ];
 onNavigation(int index){
-  currentIndex = index;
+   setState(() {
+     currentIndex=index;
+   });
 }
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppName),
-      ),
+
       body: AllPages[currentIndex],
       bottomNavigationBar: Container(
-        margin: EdgeInsets.symmetric(horizontal: 20,vertical: 4),
-        padding: EdgeInsets.symmetric(horizontal: 12,vertical: 8),
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+        color: Colors.white.withOpacity(0.7),
+
         child: Bottomnavigationbar(
           onNavigate: onNavigation,
         ),

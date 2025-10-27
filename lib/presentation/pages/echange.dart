@@ -17,7 +17,7 @@ class Echange extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20)
 
               ),
-              child: Center(child: Text(pageTitle),),
+              child: Center(child: Text(pageTitle,style: TextStyle(color: Colors.black),),),
             ),
           ),
           body: SingleChildScrollView(

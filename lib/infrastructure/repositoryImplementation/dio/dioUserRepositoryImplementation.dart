@@ -4,8 +4,9 @@ import 'package:nexus_mobile1/domain/entities/follower.entity.dart';
 import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/domain/repositoriesInterface/userRepositoryInterface.dart';
 import 'package:nexus_mobile1/infrastructure/dto.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
 import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
-
+import 'package:nexus_mobile1/presentation/pages/homePage.dart';
 import '../../../auther/configuration/dioConfiguration.dart';
 
 class DioRepositoryImplementation implements UserRepositoryInterface{
@@ -15,24 +16,113 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
   loggin({required String email, required String password})async{
     final dio = instanceDio.getDio();
     try{
-      final result = await dio.post('/auth-module', body:{'email':email,'password':password});
-      print('le result de connexion ${result}');
-      if(result.statusCode==200){
-        AppSharedPreference.saveToken(token: result.data['token']);
-        AppSharedPreference.saveAllReadyAuth(value: true);
+      final result = await dio.post('/auth-module', data:{'email':email,'password':password});
+      if(result.statusCode==201||result.statusCode==200){
+        return result.data;
       }
-      return result.data;
     }catch(e){
-      print('error');
+      print('error $e');
+      return e;
+    }
+
+  }
+  @override
+  createAccount({required String email, required String password,required String username, bio})async{
+    final dio = instanceDio.getDio();
+    try{
+      final bodyRequest ={
+        "email":email,
+        "password":password,
+        username:"username",
+        if(bio!=null)'bio':bio,
+      };
+      print('le body de create user $bodyRequest');
+      final result = await dio.post('/users', data:bodyRequest);
+      print('le resulta de l\'user creer $result');
+      if(result.statusCode==201||result.statusCode==200){
+        return result.data;
+      }
+    }catch(e){
+      print('error create user $e');
+      return e;
+    }
+
+  }
+  getUserById({required String id})async{
+    final dio = instanceDio.getDio();
+    try{
+      final user = await dio.get('/users/$id');
+      print('le user ${user}');
+      if(user.statusCode==201||user.statusCode==200){
+        final UserEntity logUser = UserEntity.fromJson(user.data['data']);
+        return logUser;
+      }
+    }catch(e){
+      print('error $e');
+      return e;
     }
   }
+  getFollower({required int limit, required int page})async{
+    final dio = instanceDio.getDio();
+    try{
+      final query ={
+        "limit":limit,
+        "page":page,
+      };
+      final follower = await dio.get('users/followers' ,queryParameters:query);
+      List<UserEntity> user=[];
+      for(Map<String,dynamic>json in follower.data){
+        user.add(UserEntity.fromJson(json));
+      }
+      return user;
+    }catch(e){
+      return e;
+    }
+  }
+
+
+  getFollowing({required int limit, required int page})async{
+    final dio = instanceDio.getDio();
+    try{
+      final query ={
+        "limit":limit,
+        "page":page,
+      };
+      final following = await dio.get('users/followings' ,queryParameters:query);
+      List<UserEntity> user=[];
+      for(Map<String,dynamic>json in following.data){
+         user.add(UserEntity.fromJson(json));
+      }
+      print('les followings $user');
+      return user;
+    }catch(e){
+      return e;
+    }
+  }
+  getAllUser({required int limit, required int page})async{
+    final dio = instanceDio.getDio();
+    try{
+      final query ={
+        "limit":limit,
+        "page":page,
+      };
+      final users = await dio.get('users' ,queryParameters:query);
+      List<UserEntity> user=[];
+      for(Map<String,dynamic>json in users.data){
+        user.add(UserEntity.fromJson(json));
+      }
+      print('les users $user');
+      return user;
+    }catch(e){
+      return e;
+    }
+  }
+
+
   loggOut()async{
     final dio = instanceDio.getDio();
     try{
-
       print('dans la deconnexion');
-        AppSharedPreference.removerToken();
-        AppSharedPreference.saveAllReadyAuth(value: false);
 
       return {'message':true};
     }catch(e){
@@ -43,20 +133,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
   }
 
   @override
-  Future<UserEntity> createAccount(CreateUser data) async {
-    final dio = await instanceDio.getDio();
-    try{
-      print('la data ${data}');
-      final response = await dio.post('users/create',body:data);
-      return UserEntity.fromJson(response.data);
-    }on DioException {
-      print('error 123');
-      throw Exception('error create user');
-    }
-  }
-
-  @override
-  updateAvatar({required file, required String userId}) async{
+  updateAvatar({required file}) async{
     final dio = await instanceDio.getDio();
     try{
       final formdata = FormData.fromMap({
@@ -64,7 +141,9 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
       });
       final response = await dio.path('/users/update-avatar',body:formdata,
       options:Options(headers: {'Content-Type':'multipart/form-data'}),);
-      return response.data;
+      final userEntity = UserEntity.fromJson(response.data);
+      AppSharedPreference.saveUserInfo(userEntity);
+      return userEntity;
     }on DioException {
       print('error 123');
     }
@@ -88,14 +167,16 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
 
   @override
   followUser({ required String userToFollowId}) async{
-    final dio = await instanceDio.getDio();
+    final dio = instanceDio.getDio();
     try{
-      final response = await dio.path('/users/follow/${userToFollowId}');
+      final response = await dio.post('/users/follow/$userToFollowId');
+      UserEntity user = UserEntity.fromJson(response.data);
       return response.data;
-    }on DioException {
-      print('error 123');
+    }catch(e){
+      return e;
     }
   }
+
   @override
   unFollowUser({required String userToUnfollowId }) async{
     final dio = await instanceDio.getDio();
@@ -103,40 +184,14 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
       final response = await dio.post(
           '/users/unfollow/${userToUnfollowId}');
       return response.data;
-    }on DioException {
+    }catch(e) {
       print('error 123');
+      return e;
     }
   }
 
   @override
-  Future<List<FollowerEntity>> getFollower({required String userId}) async{
-    final dio = await instanceDio.getDio();
-    try{
-      final response = await dio.get(
-          '/users/followers/${userId}');
-      return response.data.map((f)=>FollowerEntity.formJson(f));
-    }on DioException {
-      throw Exception('');
-      print('error 123');
-    }
-  }
-
-  @override
-  Future<List<FollowerEntity>> getFollowing({required String userId})async {
-    final dio = await instanceDio.getDio();
-    try{
-      final response = await dio.get(
-          '/users/following/${userId}');
-      return response.data.map((f)=>FollowerEntity.formJson(f));
-    }on DioException {
-      throw Exception('');
-      print('error 123');
-    }
-  }
-
-
-  @override
-  updateBio(data) {
+  updateBio({required String newBio}) {
     // TODO: implement updateBio
     throw UnimplementedError();
   }

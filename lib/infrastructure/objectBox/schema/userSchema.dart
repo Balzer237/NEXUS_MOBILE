@@ -17,7 +17,6 @@ class UserSchema{
   String username;
   String email;
   String? storageAvatarUrl;
-  late String password;
   String state;
   late String? bio;
   late List<String>? skills;
@@ -47,7 +46,6 @@ class UserSchema{
   UserSchema({
     required this.username,
     required this.email,
-    required this.password,
     required this.state,
      this.bio,
      this.skills,
@@ -69,7 +67,6 @@ class UserSchema{
   factory UserSchema.fromEntity(UserEntity entity){
     return UserSchema(username: entity.username,
         email: entity.email,
-        password: entity.password,
         state: entity.state,
         level: entity.level,
         univerJointNumber: entity.univerJointNumber,

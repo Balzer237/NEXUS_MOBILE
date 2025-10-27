@@ -4,13 +4,16 @@ import 'package:nexus_mobile1/auther/configuration/theme.dart';
 import 'package:nexus_mobile1/auther/constants/appInfo.dart';
 import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
 import 'package:nexus_mobile1/infrastructure/dto.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/objectBoxService.dart';
 import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/chatService.dart';
 import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/dioUserRepositoryImplementation.dart';
 import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
 import 'package:nexus_mobile1/presentation/pages/homePage.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nexus_mobile1/presentation/widgets/loginForm.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
+  ObjectBoxService.create();
   runApp(const MyApp());
 }
 
@@ -23,19 +26,32 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
 late final DioRepositoryImplementation repositoryImplementation;
-CreateUser user = new CreateUser(bio: 'moi meme', email: "kevinyemeli@gmail.com", password: '12345', username: 'kevin23');
+ChatService chatService = ChatService();
+bool isAllreadyAuth=false;
 
-  @override
+verifyAuthStatus()async{
+  final result = await AppSharedPreference.getAllReadyAuth();
+  setState(() {
+    if(result!=null){
+      isAllreadyAuth = true;
+    }
+    else isAllreadyAuth= false;
+  });
+}
+
+@override
   void initState() {
-
     super.initState();
-    repositoryImplementation.createAccount(user);
-    CheckConnectivity.subscribeToConnectionResult(onReconnexion: uploadOnConnexion());
+   if(isAllreadyAuth)CheckConnectivity.subscribeToConnectionResult(onReconnexion: uploadOnConnexion());
+    verifyAuthStatus();
   }
-  uploadOnConnexion(){
+
+  uploadOnConnexion()async{
+    //chatService.initSocketConnection();
       ChatService().handleNetworkReconnect();
       print('1111');
-      ChatService().syncMessage(lastSyncDate: AppSharedPreference.getLastMessageDate());
+      final lastMessageDate= await AppSharedPreference.getLastMessageDate();
+      ChatService().getAllPendingMessage(after: lastMessageDate);
       print('2222');
   }
   // This widget is the root of your application.
@@ -47,7 +63,8 @@ CreateUser user = new CreateUser(bio: 'moi meme', email: "kevinyemeli@gmail.com"
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      home: MyHomePage(),
+      home: isAllreadyAuth?MyHomePage():Loginform(),
+      //  ,
     );
   }
 }

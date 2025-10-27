@@ -41,14 +41,14 @@ class CheckConnectivity {
       if (results.contains(ConnectivityResult.wifi)) {
         isConnected = true;
         typeConnectivity = 'Wifi';
-        if(onReconnexion){
+        if(onReconnexion!=null){
           onReconnexion();
         }
         print('🟢 Connecté via Wi-Fi');
       } else if (results.contains(ConnectivityResult.mobile)) {
         isConnected = true;
         typeConnectivity = 'Mobile';
-        if(onReconnexion){
+        if(onReconnexion!=null){
           onReconnexion();
         }
         print('🟢 Connecté via données mobiles');

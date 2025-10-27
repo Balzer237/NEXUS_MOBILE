@@ -802,11 +802,6 @@ final _entities = <obx_int.ModelEntity>[
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 8514792318594586124),
-            name: 'password',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
             id: const obx_int.IdUid(7, 1414173937929921064),
             name: 'state',
             type: 9,
@@ -1160,7 +1155,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
         6054352896009409641,
         2438072337347281185,
         8248546896119713239,
-        8332970354446350412
+        8332970354446350412,
+        8514792318594586124
       ],
       retiredRelationUids: const [],
       modelVersion: 5,
@@ -1978,7 +1974,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
               : fbb.writeString(object.serverId!);
           final usernameOffset = fbb.writeString(object.username);
           final emailOffset = fbb.writeString(object.email);
-          final passwordOffset = fbb.writeString(object.password);
           final stateOffset = fbb.writeString(object.state);
           final bioOffset =
               object.bio == null ? null : fbb.writeString(object.bio!);
@@ -1996,7 +1991,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addOffset(1, serverIdOffset);
           fbb.addOffset(2, usernameOffset);
           fbb.addOffset(3, emailOffset);
-          fbb.addOffset(5, passwordOffset);
           fbb.addOffset(6, stateOffset);
           fbb.addOffset(7, bioOffset);
           fbb.addOffset(8, skillsOffset);
@@ -2025,8 +2019,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
               .vTableGet(buffer, rootOffset, 8, '');
           final emailParam = const fb.StringReader(asciiOptimization: true)
               .vTableGet(buffer, rootOffset, 10, '');
-          final passwordParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 14, '');
           final stateParam = const fb.StringReader(asciiOptimization: true)
               .vTableGet(buffer, rootOffset, 16, '');
           final bioParam = const fb.StringReader(asciiOptimization: true)
@@ -2064,7 +2056,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final object = UserSchema(
               username: usernameParam,
               email: emailParam,
-              password: passwordParam,
               state: stateParam,
               bio: bioParam,
               skills: skillsParam,
@@ -2881,81 +2872,77 @@ class UserSchema_ {
   static final email =
       obx.QueryStringProperty<UserSchema>(_entities[8].properties[3]);
 
-  /// See [UserSchema.password].
-  static final password =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[4]);
-
   /// See [UserSchema.state].
   static final state =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[5]);
+      obx.QueryStringProperty<UserSchema>(_entities[8].properties[4]);
 
   /// See [UserSchema.bio].
   static final bio =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[6]);
+      obx.QueryStringProperty<UserSchema>(_entities[8].properties[5]);
 
   /// See [UserSchema.skills].
   static final skills =
-      obx.QueryStringVectorProperty<UserSchema>(_entities[8].properties[7]);
+      obx.QueryStringVectorProperty<UserSchema>(_entities[8].properties[6]);
 
   /// See [UserSchema.level].
   static final level =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[8]);
+      obx.QueryStringProperty<UserSchema>(_entities[8].properties[7]);
 
   /// See [UserSchema.univerJointNumber].
   static final univerJointNumber =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[9]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[8]);
 
   /// See [UserSchema.followerCount].
   static final followerCount =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[10]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[9]);
 
   /// See [UserSchema.followingCOunt].
   static final followingCOunt =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[11]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[10]);
 
   /// See [UserSchema.likeTotalCount].
   static final likeTotalCount =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[12]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[11]);
 
   /// See [UserSchema.wikiPartisipation].
   static final wikiPartisipation =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[13]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[12]);
 
   /// See [UserSchema.reputationScore].
   static final reputationScore =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[14]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[13]);
 
   /// See [UserSchema.projectsCount].
   static final projectsCount =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[15]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[14]);
 
   /// See [UserSchema.projectActifCount].
   static final projectActifCount =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[16]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[15]);
 
   /// See [UserSchema.helpGivenCount].
   static final helpGivenCount =
-      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[17]);
+      obx.QueryIntegerProperty<UserSchema>(_entities[8].properties[16]);
 
   /// See [UserSchema.createdAt].
   static final createdAt =
-      obx.QueryDateProperty<UserSchema>(_entities[8].properties[18]);
+      obx.QueryDateProperty<UserSchema>(_entities[8].properties[17]);
 
   /// See [UserSchema.updatedAt].
   static final updatedAt =
-      obx.QueryDateProperty<UserSchema>(_entities[8].properties[19]);
+      obx.QueryDateProperty<UserSchema>(_entities[8].properties[18]);
 
   /// See [UserSchema.lastLogin].
   static final lastLogin =
-      obx.QueryDateProperty<UserSchema>(_entities[8].properties[20]);
+      obx.QueryDateProperty<UserSchema>(_entities[8].properties[19]);
 
   /// See [UserSchema.localStatus].
   static final localStatus =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[21]);
+      obx.QueryStringProperty<UserSchema>(_entities[8].properties[20]);
 
   /// See [UserSchema.storageAvatarUrl].
   static final storageAvatarUrl =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[22]);
+      obx.QueryStringProperty<UserSchema>(_entities[8].properties[21]);
 }
 
 /// [TopicSchema] entity fields to define ObjectBox queries.

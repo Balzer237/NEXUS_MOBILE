@@ -14,7 +14,7 @@ class _BottomnavigationbarState extends State<Bottomnavigationbar> {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
-      onTap: (index)=>this.widget.onNavigate(index),
+      onTap: (index)=>widget.onNavigate(index),
         items: [
           BottomNavigationBarItem(
             label: 'Univers',
@@ -22,11 +22,11 @@ class _BottomnavigationbarState extends State<Bottomnavigationbar> {
           ),
           BottomNavigationBarItem(
             label: 'Echanges',
-            icon: FaIcon(FontAwesomeIcons.bullseye),
+            icon: Icon(Icons.messenger),
           ),
           BottomNavigationBarItem(
             label: 'Profil',
-            icon: FaIcon(FontAwesomeIcons.userNinja),
+            icon: Icon(Icons.settings),
           )
         ]
     );

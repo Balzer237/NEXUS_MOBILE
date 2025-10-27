@@ -43,12 +43,15 @@ class ObjectBoxService {
   }
 
   static Future<ObjectBoxService> create() async {
+    print('le store!!!!!');
     final dir = await getApplicationDocumentsDirectory();
     final nexusObjectBoxDir = Directory('${dir.path}/nexus/database');
     if (!await nexusObjectBoxDir.exists()) {
+      print('not istance');
       await nexusObjectBoxDir.create(recursive: true);
     }
     final store = await openStore(directory: nexusObjectBoxDir.path);
+    print('opennnnnnn');
     _instance = ObjectBoxService._internal(store);
     return _instance;
   }
