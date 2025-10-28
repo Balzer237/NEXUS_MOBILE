@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
 import 'package:nexus_mobile1/domain/entities/conversation.entity.dart';
 import 'package:nexus_mobile1/domain/entities/univer.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/avatarSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
 
@@ -17,8 +19,8 @@ class UniverSchema{
   String? serverId;
   String name;
   String description;
-  String? storageLogo ;
-  String? storageBaner ;
+  ToOne<AvatarSchema> logo = ToOne() ;
+  ToOne<AvatarSchema> baner =ToOne();
   String status;
   String visibility;
 
@@ -43,20 +45,12 @@ class UniverSchema{
   @Property(type: PropertyType.date)
   DateTime updateAt;
 
-  Avatar get baner =>Avatar.fromJson(jsonDecode(storageBaner!));
-  set baner(Avatar value)=>storageBaner =jsonEncode(value.toJson());
-
-  Avatar get logo =>Avatar.fromJson(jsonDecode(storageLogo!));
-  set logo(Avatar value)=>storageLogo =jsonEncode(value.toJson());
-
 
 
 
   UniverSchema({
     required this.name,
     required this.description,
-    this.storageBaner,
-    this.storageLogo,
     required this.status,
     required this.visibility,
     required this.createdBy,

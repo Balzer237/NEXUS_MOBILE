@@ -17,7 +17,7 @@ UniverSchema univer;
                 decoration: BoxDecoration(
                   image:
                   DecorationImage(
-                      image:CachedNetworkImageProvider('${UrlConfig.BaseUrlImage()}/${univer.baner.filename}'),
+                      image:CachedNetworkImageProvider('${UrlConfig.BaseUrlImage()}/${univer.baner.target?.filename}'),
                     fit: BoxFit.cover,
                   )
                 ),

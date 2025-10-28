@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
 import 'package:nexus_mobile1/domain/entities/conversation.entity.dart';
 import 'package:nexus_mobile1/domain/entities/project.entity.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MediaSchema.dart';
@@ -45,8 +46,8 @@ class ProjectSchema{
   int likeCount;
   int shareCount;
   int viewCount;
- Avatar get baniere =>Avatar.fromJson(jsonDecode(storageBaniere!));
-  set baniere(Avatar value)=>storageBaniere =jsonEncode(value.toJson());
+ AvatarEntity get baniere =>AvatarEntity.fromJson(jsonDecode(storageBaniere!));
+  set baniere(AvatarEntity value)=>storageBaniere =jsonEncode(value.toJson());
 
   ProjectSchema({
     required this.title,

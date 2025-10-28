@@ -4,119 +4,67 @@
 
 import 'dart:convert';
 
-COnversationEntity welcomeFromJson(String str) => COnversationEntity.fromJson(json.decode(str));
-
-String welcomeToJson(COnversationEntity data) => json.encode(data.toJson());
+import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
 
 class COnversationEntity {
   String id;
-  Settings settings;
-  bool acceptTopic;
-  int messageCount;
+  bool allowInvites;
+ int messageCount;
   DateTime lastActivity;
   String recipientId;
   String recipientName;
-  Avatar recipientAvatar;
-  int recipientReputationScore;
+  AvatarEntity recipientAvatar;
+  int recipientReputation_score;
   String recipientLevel;
+  bool acceptTopic;
   DateTime createdAt;
   DateTime updatedAt;
 
-  COnversationEntity({
-    required this.id,
-    required this.acceptTopic,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.settings,
-    required this.messageCount,
-    required this.lastActivity,
-    required this.recipientId,
-    required this.recipientName,
-    required this.recipientAvatar,
-    required this.recipientReputationScore,
-    required this.recipientLevel,
-  });
 
-  factory COnversationEntity.fromJson(Map<String, dynamic> json) => COnversationEntity(
-    id: json["_id"],
-      acceptTopic:json['acceptTopic'],
-    settings: Settings.fromJson(json["settings"]),
-    messageCount: json["messageCount"],
-    lastActivity: DateTime.parse(json["lastActivity"]),
-    recipientId: json["recipientId"],
-    recipientName: json["recipientName"],
-    recipientAvatar: Avatar.fromJson(json["recipientAvatar"]),
-    recipientReputationScore: json["recipientReputation_score"],
-    recipientLevel: json["recipientLevel"],
-    createdAt: json['createdAt'],
-    updatedAt: json['updatedAt'],
-  );
+ COnversationEntity({
+  required this.id,
+   required this.createdAt,
+   required this.updatedAt,
+   required this.acceptTopic,
+   required this.lastActivity,
+   required this.recipientAvatar,
+   required this.allowInvites,
+   required this.messageCount,
+   required this.recipientId,
+   required this.recipientLevel,
+   required this.recipientName,
+   required this.recipientReputation_score,
+});
+
+  factory COnversationEntity.fromJson(Map<String, dynamic> json) {
+   return  COnversationEntity(
+     id: json["id"],
+     updatedAt:json["updatedAt"],
+     createdAt:json["createdAt"],
+       acceptTopic:json["acceptTopic"],
+     recipientAvatar: AvatarEntity.fromJson(json["recipientAvatar"]),
+     allowInvites: json["allowInvites"],
+     lastActivity: DateTime.parse(json["lastActivity"]),
+     messageCount: json["messageCount"],
+     recipientName: json["recipientName"],
+     recipientId: json["recipientId"],
+     recipientLevel: json["recipientLevel"],
+     recipientReputation_score: json['recipientReputation_score'],
+   );
+  }
 
   Map<String, dynamic> toJson() => {
-    "_id": id,
+    "id": id,
+    "createdAt":createdAt,
+    "updatedAt":updatedAt,
     "acceptTopic":acceptTopic,
-    "settings": settings.toJson(),
+    "allowInvites":allowInvites,
     "messageCount": messageCount,
     "lastActivity": lastActivity.toIso8601String(),
     "recipientId": recipientId,
     "recipientName": recipientName,
-    "recipientAvatar": recipientAvatar,
-    "recipientReputation_score": recipientReputationScore,
+    "recipientAvatar": recipientAvatar.toJson(),
+    "recipientReputation_score": recipientReputation_score,
     "recipientLevel": recipientLevel,
   };
-}
-
-class Settings {
-  bool allowInvites;
-  String id;
-
-  Settings({
-    required this.allowInvites,
-    required this.id,
-  });
-
-  factory Settings.fromJson(Map<String, dynamic> json) => Settings(
-    allowInvites: json["allowInvites"],
-    id: json["_id"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "allowInvites": allowInvites,
-    "_id": id,
-  };
-}
-
-class Avatar{
-
-  String filename;
-  String type;
-  String originalName;
-  String size;
-  String storagePath;
-  String format;
-
-  Avatar({
-    required this.type,
-    required this.filename,
-    required this.format,
-    required this.originalName,
-    required this.size,
-    required this.storagePath
-  });
-
-  factory Avatar.fromJson(Map<String,dynamic> json)=>Avatar(type: json['type'],
-      filename: json["filename"],
-      format: json['format'],
-      originalName: json["originalName"],
-      size: json['size'],
-      storagePath: json["storagePath"]);
-
-  Map<String, dynamic> toJson ()=>{
-    'filename':filename,
-    'format':format,
-    'originalName':originalName,
-    'size':size,
-    'storagePath':storagePath
-  };
-
 }

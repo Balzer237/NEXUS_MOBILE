@@ -10,12 +10,12 @@ interface class ChatServiceInterface {
    joinConversation(String conversationId)async{}
    leaveConversation(String conversationId)async{}
   /// ---- CONVERSATIONS ----
-  watchConversations({required DateTime startDate, int limit=20}){}
+  watchConversations(){}
   deleteConversation(String conversationId){}
   getOldMessageOfConversation({required String conversationId,required DateTime before, int? limit=50}){}
 
   /// ---- MESSAGES ----
-   watchMessages(String conversationId, {required DateTime after, int limit = 20}){}
+   watchMessages(String conversationId){}
   sendMessage({
     required UserEntity sender,
     required String type,

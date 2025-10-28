@@ -9,6 +9,7 @@ import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/domain/repositoriesInterface/chatRepositoryInterface.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/objectBoxService.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/MessageSchema.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/avatarSchema.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/conversationSchema.dart';
 import 'package:nexus_mobile1/infrastructure/objectBox/schema/userSchema.dart';
 import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
@@ -39,18 +40,23 @@ class ChatService implements ChatServiceInterface {
     final token =await AppSharedPreference.getToken();
     print('le token $token');
     socket = IO.io(
-      '${UrlConfig.BaseUrl()}/chat/${token.toString()}',
+      '${UrlConfig.BaseUrl()}/chat',
       IO.OptionBuilder()
           .setTransports(['websocket'])
-          .enableAutoConnect()
+          .setQuery({'token': token})
           .build(),
     );
-
-    socket.onConnect((_) => print('Connected to socket'));
+    print('juste apres $socket');
+    socket.connect();
+    socket.onConnect((_) => {
+      _listenIncomingMessages(),
+      _listenTypingEvents(),
+    });
     socket.onDisconnect((_) => print(' Disconnected'));
     socket.onConnectError((err) => print(' Socket error: $err'));
-    _listenIncomingMessages();
-    _listenTypingEvents();
+    socket.onError((err) => print(' socket.onError: $err'));
+
+
   }
 
   /// ---- RECONNEXION ----
@@ -62,7 +68,7 @@ class ChatService implements ChatServiceInterface {
     final toDelete = box.query(MessageSchema_.localStatus.equals("${EntitiesStatus.DELETEPENDING}")).build().find();
     final toRead = box.query(MessageSchema_.localStatus.equals("${EntitiesStatus.READPENDING}")).build().find();
     final toUpdate = box.query(MessageSchema_.localStatus.equals("${EntitiesStatus.UPDATEPENDING}")).build().find();
-
+print('lors de la reconnexion $pending, $toDelete,$toRead');
     for (var msg in pending) {
       socket.emit('message:send', {
         'senderID': msg.author,
@@ -123,7 +129,7 @@ class ChatService implements ChatServiceInterface {
     
     if(CheckConnectivity.isConnected){
       print('debut avec la date $after');
-      socket.emit('message:sync',{'lastSyncDate':after.toIso8601String()});
+      socket.emit('message:sync',{'lastSyncDate':"2025-10-26T07:04:16.034Z"});
     }
     print('not data for getPending message');
 
@@ -173,32 +179,32 @@ class ChatService implements ChatServiceInterface {
       socket.emit('conversation:leave',{'conversationId':conversationId});
     }
   }
-  Stream<List<ConversationSchema>> watchConversations({ required DateTime startDate, int limit = 20}) {
+  Stream<List<ConversationSchema>> watchConversations() {
     final objectboxInstance = ObjectBoxService.instance;
     final box = objectboxInstance.conversationBox;
-
     final query = box.query().order(ConversationSchema_.updatedAt, flags: Order.descending);
     final buildQuery = query;
-    _syncConversations(startDate: startDate,limit: limit); //on recupere ensuit les new data depuis l'api
-    return buildQuery.watch(triggerImmediately:true).map((_)=>buildQuery.build().find());
+    return buildQuery.watch(triggerImmediately:true).map((query)=>query.find());
   }
 
-  Future<void> _syncConversations({ required DateTime startDate, int limit = 20}) async {
+  Future<void> syncConversations({ required DateTime startDate, int limit = 20}) async {
     final objectboxInstance = ObjectBoxService.instance;
     final box = objectboxInstance.conversationBox;
-
+    print('debut de la synchronisation de la conversation');
     if (await CheckConnectivity.isConnected) {
       try {
         final dio = instanceDio.getDio();
         final queryParams = {
           'limit': limit,
-          if (startDate != null) 'before': startDate.toIso8601String(),
+         'before': startDate.toIso8601String(),
         };
-        final result = await dio.get('/conversation', queryParameters: queryParams);
-        final List data = result.data;
+        final result = await dio.get('/chat/user/conversations', queryParameters: queryParams);
+        final List data = result.data['data'];
 
         for (var json in data) {
+          print('une conversation $json');
           final entity = COnversationEntity.fromJson(json);
+          print('son entity $entity');
           final schema = ConversationSchema(
             createdAt: entity.createdAt,
             updatedAt: entity.updatedAt,
@@ -206,13 +212,13 @@ class ChatService implements ChatServiceInterface {
             lastActivity: entity.lastActivity,
             recipientId: entity.recipientId,
             recipientName: entity.recipientName,
-            recipientReputationScore: entity.recipientReputationScore,
+            recipientReputationScore: entity.recipientReputation_score,
             recipientLevel: entity.recipientLevel,
             acceptTopic: entity.acceptTopic,
+            allowInvites: entity.allowInvites,
           )..serverId = entity.id;
-          schema.recipientAvatar = entity.recipientAvatar;
-          schema.setting = entity.settings;
-
+          schema.recipientAvatar.target= AvatarSchema.fromEntity(entity.recipientAvatar);
+          print('le schema final $schema');
           box.put(schema);
         }
       } catch (e) {
@@ -263,7 +269,7 @@ class ChatService implements ChatServiceInterface {
     });
   }
 
-  Stream<List<MessageSchema>> watchMessages(String conversationId, { required DateTime after, int? limit = 20}) {
+  Stream<List<MessageSchema>> watchMessages(String conversationId) {
     final objectboxInstance = ObjectBoxService.instance;
     final box = objectboxInstance.messageBox;
 
@@ -292,7 +298,7 @@ class ChatService implements ChatServiceInterface {
       receiverId: receiverId ??null,
       type: type,
       replyTo:replyTo??replyTo,
-     localStatus: connected ? EntitiesStatus.SEND as String : EntitiesStatus.PENDING as String,
+     localStatus: connected ? "${EntitiesStatus.SEND}" : "${EntitiesStatus.PENDING}",
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );

@@ -13,7 +13,8 @@ String welcomeToJson(MessageEntity data) => json.encode(data.toJson());
 
 class MessageEntity {
   String id;
-  String conversation;
+  String? conversation;
+
   String? receiver;
   String content;
   String type;
@@ -21,6 +22,7 @@ class MessageEntity {
   UserEntity author;
   List<dynamic> reactions;
   List<dynamic> attachments;
+  List<String>? isDeleteFor;
   String status;
   List<dynamic> readBy;
   DateTime createdAt;
@@ -28,7 +30,8 @@ class MessageEntity {
 
   MessageEntity({
     required this.id,
-    required this.conversation,
+     this.conversation,
+    this.isDeleteFor,
     required this.content,
     required this.type,
     required this.author,
@@ -44,15 +47,17 @@ class MessageEntity {
 
   factory MessageEntity.fromJson(Map<String, dynamic> json) => MessageEntity(
     id: json["id"],
-    conversation: json["conversation"],
+    conversation: json["conversationId"],
+    topicId: json['topicId'],
     content: json["content"],
+    isDeleteFor:json['isDeleteFor']??[],
     type: json["type"],
     receiver:json['receiver'],
-    author: json["author"],
-    reactions:json["reactions"]!=null? List<dynamic>.from(json["reactions"].map((x) => x)):[],
-    attachments:json["attachments"]!=null? List<dynamic>.from(json["attachments"].map((x) => x)):[],
+    author: UserEntity.fromJson(json["author"]),
+    reactions:List<dynamic>.from(json["reactions"]) ?? [],
+    attachments:List<dynamic>.from(json["attachments"]) ?? [],
     status: json["status"],
-    readBy:json["readBy"]!=null? List<dynamic>.from(json["readBy"].map((x) => x)):[],
+    readBy:List<String>.from(json["readBy"])??[],
     createdAt: DateTime.parse(json["createdAt"]),
     updatedAt: DateTime.parse(json["updatedAt"]),
   );
@@ -60,14 +65,15 @@ class MessageEntity {
   Map<String, dynamic> toJson() => {
     "id": id,
     "conversation": conversation,
+    "isDeleteFor":isDeleteFor,
     "receiver":receiver,
     "content": content,
     "type": type,
     "author": author,
-    "reactions": List<dynamic>.from(reactions.map((x) => x)),
-    "attachments": List<dynamic>.from(attachments.map((x) => x)),
+    "reactions":reactions,
+    "attachments":attachments,
     "status": status,
-    "readBy": List<dynamic>.from(readBy.map((x) => x)),
+    "readBy": readBy,
     "createdAt": createdAt.toIso8601String(),
     "updatedAt": updatedAt.toIso8601String(),
   };

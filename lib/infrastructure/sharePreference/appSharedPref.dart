@@ -43,7 +43,7 @@ class AppSharedPreference{
   static Future<DateTime> getLastMessageDate()async {
     final preference =await SharedPreferences.getInstance();
     final lasDate=  preference.getString(_keyLastMessage);
-    return lasDate!=null?(lasDate as DateTime):DateTime.now();
+    return lasDate!=null?(DateTime.parse(lasDate)):DateTime.now();
   }
   static saveAllReadyAuth({required bool value})async {
     final preference =await SharedPreferences.getInstance();

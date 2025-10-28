@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:nexus_mobile1/auther/constants/entitiesStatus.dart';
+import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
 import 'package:nexus_mobile1/domain/entities/conversation.entity.dart';
 import 'package:nexus_mobile1/domain/entities/userEntity.dart';
+import 'package:nexus_mobile1/infrastructure/objectBox/schema/avatarSchema.dart';
 import 'package:objectbox/objectbox.dart';
 
 @Entity()
@@ -16,7 +18,7 @@ class UserSchema{
 
   String username;
   String email;
-  String? storageAvatarUrl;
+  ToOne<AvatarSchema> avatarUrl = ToOne();
   String state;
   late String? bio;
   late List<String>? skills;
@@ -39,9 +41,6 @@ class UserSchema{
 
   @Property(type: PropertyType.date)
   DateTime lastLogin;
-
-  Avatar get avatarUrl => Avatar.fromJson(jsonDecode(storageAvatarUrl!));
-   set avatarUrl(Avatar value)=>storageAvatarUrl = jsonEncode(value.toJson());
 
   UserSchema({
     required this.username,

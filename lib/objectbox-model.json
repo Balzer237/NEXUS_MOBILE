@@ -195,7 +195,7 @@
     },
     {
       "id": "3:6801019499272601004",
-      "lastPropertyId": "16:636747305416631145",
+      "lastPropertyId": "18:7198550421976768281",
       "name": "ConversationSchema",
       "properties": [
         {
@@ -212,11 +212,6 @@
         {
           "id": "3:8092736596124640528",
           "name": "serverId",
-          "type": 9
-        },
-        {
-          "id": "4:6260728955754184572",
-          "name": "storeSettings",
           "type": 9
         },
         {
@@ -270,17 +265,25 @@
           "type": 1
         },
         {
-          "id": "15:2176023859036612036",
-          "name": "storagerecipientAvatar",
-          "type": 9
-        },
-        {
           "id": "16:636747305416631145",
           "name": "lastMessageId",
           "type": 11,
           "flags": 520,
           "indexId": "6:8279421891068215849",
           "relationTarget": "MessageSchema"
+        },
+        {
+          "id": "17:2900920603488598814",
+          "name": "allowInvites",
+          "type": 1
+        },
+        {
+          "id": "18:7198550421976768281",
+          "name": "recipientAvatarId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "19:5942960745436499668",
+          "relationTarget": "AvatarSchema"
         }
       ],
       "relations": []
@@ -648,7 +651,7 @@
     },
     {
       "id": "8:7252195336146885057",
-      "lastPropertyId": "24:541665895265847325",
+      "lastPropertyId": "26:6352255252857985695",
       "name": "UniverSchema",
       "properties": [
         {
@@ -713,16 +716,6 @@
           "type": 9
         },
         {
-          "id": "16:1753036967240176705",
-          "name": "storageLogo",
-          "type": 9
-        },
-        {
-          "id": "17:9168525270307115470",
-          "name": "storageBaner",
-          "type": 9
-        },
-        {
           "id": "18:2169815652385922960",
           "name": "numberOfMember",
           "type": 6
@@ -756,13 +749,29 @@
           "id": "24:541665895265847325",
           "name": "codeOfConduct",
           "type": 9
+        },
+        {
+          "id": "25:6647476959265386792",
+          "name": "logoId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "20:2988127168568079228",
+          "relationTarget": "AvatarSchema"
+        },
+        {
+          "id": "26:6352255252857985695",
+          "name": "banerId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "21:6435040481886240115",
+          "relationTarget": "AvatarSchema"
         }
       ],
       "relations": []
     },
     {
       "id": "9:4633282900231303651",
-      "lastPropertyId": "24:1587911745613924851",
+      "lastPropertyId": "25:1647309744716182507",
       "name": "UserSchema",
       "properties": [
         {
@@ -872,9 +881,12 @@
           "type": 9
         },
         {
-          "id": "24:1587911745613924851",
-          "name": "storageAvatarUrl",
-          "type": 9
+          "id": "25:1647309744716182507",
+          "name": "avatarUrlId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "22:4114011577197460593",
+          "relationTarget": "AvatarSchema"
         }
       ],
       "relations": []
@@ -1072,10 +1084,54 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "15:4417930423291522853",
+      "lastPropertyId": "7:5523065103723291533",
+      "name": "AvatarSchema",
+      "properties": [
+        {
+          "id": "1:7553462146497420169",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7482136887230985726",
+          "name": "filename",
+          "type": 9
+        },
+        {
+          "id": "3:4810335174985901758",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "4:4853669120031463893",
+          "name": "originalName",
+          "type": 9
+        },
+        {
+          "id": "5:3030577530822843578",
+          "name": "size",
+          "type": 6
+        },
+        {
+          "id": "6:9052787735625126901",
+          "name": "storagePath",
+          "type": 9
+        },
+        {
+          "id": "7:5523065103723291533",
+          "name": "format",
+          "type": 9
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "14:6280608446849716047",
-  "lastIndexId": "18:6950994221071042799",
+  "lastEntityId": "15:4417930423291522853",
+  "lastIndexId": "22:4114011577197460593",
   "lastRelationId": "3:3890529047290256024",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
@@ -1110,7 +1166,12 @@
     2438072337347281185,
     8248546896119713239,
     8332970354446350412,
-    8514792318594586124
+    8514792318594586124,
+    6260728955754184572,
+    2176023859036612036,
+    1753036967240176705,
+    9168525270307115470,
+    1587911745613924851
   ],
   "retiredRelationUids": [],
   "version": 1

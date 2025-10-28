@@ -19,6 +19,7 @@ import 'infrastructure/objectBox/schema/CommentSchema.dart';
 import 'infrastructure/objectBox/schema/FollowerSchema.dart';
 import 'infrastructure/objectBox/schema/MediaSchema.dart';
 import 'infrastructure/objectBox/schema/MessageSchema.dart';
+import 'infrastructure/objectBox/schema/avatarSchema.dart';
 import 'infrastructure/objectBox/schema/conversationSchema.dart';
 import 'infrastructure/objectBox/schema/participantSchema.dart';
 import 'infrastructure/objectBox/schema/projectSchema.dart';
@@ -218,7 +219,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
       id: const obx_int.IdUid(3, 6801019499272601004),
       name: 'ConversationSchema',
-      lastPropertyId: const obx_int.IdUid(16, 636747305416631145),
+      lastPropertyId: const obx_int.IdUid(18, 7198550421976768281),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
@@ -234,11 +235,6 @@ final _entities = <obx_int.ModelEntity>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(3, 8092736596124640528),
             name: 'serverId',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 6260728955754184572),
-            name: 'storeSettings',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
@@ -292,17 +288,24 @@ final _entities = <obx_int.ModelEntity>[
             type: 1,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(15, 2176023859036612036),
-            name: 'storagerecipientAvatar',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
             id: const obx_int.IdUid(16, 636747305416631145),
             name: 'lastMessageId',
             type: 11,
             flags: 520,
             indexId: const obx_int.IdUid(6, 8279421891068215849),
-            relationTarget: 'MessageSchema')
+            relationTarget: 'MessageSchema'),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(17, 2900920603488598814),
+            name: 'allowInvites',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(18, 7198550421976768281),
+            name: 'recipientAvatarId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(19, 5942960745436499668),
+            relationTarget: 'AvatarSchema')
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
@@ -664,7 +667,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
       id: const obx_int.IdUid(8, 7252195336146885057),
       name: 'UniverSchema',
-      lastPropertyId: const obx_int.IdUid(24, 541665895265847325),
+      lastPropertyId: const obx_int.IdUid(26, 6352255252857985695),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
@@ -728,16 +731,6 @@ final _entities = <obx_int.ModelEntity>[
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(16, 1753036967240176705),
-            name: 'storageLogo',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(17, 9168525270307115470),
-            name: 'storageBaner',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
             id: const obx_int.IdUid(18, 2169815652385922960),
             name: 'numberOfMember',
             type: 6,
@@ -771,14 +764,28 @@ final _entities = <obx_int.ModelEntity>[
             id: const obx_int.IdUid(24, 541665895265847325),
             name: 'codeOfConduct',
             type: 9,
-            flags: 0)
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(25, 6647476959265386792),
+            name: 'logoId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(20, 2988127168568079228),
+            relationTarget: 'AvatarSchema'),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(26, 6352255252857985695),
+            name: 'banerId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(21, 6435040481886240115),
+            relationTarget: 'AvatarSchema')
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
   obx_int.ModelEntity(
       id: const obx_int.IdUid(9, 4633282900231303651),
       name: 'UserSchema',
-      lastPropertyId: const obx_int.IdUid(24, 1587911745613924851),
+      lastPropertyId: const obx_int.IdUid(25, 1647309744716182507),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
@@ -887,10 +894,12 @@ final _entities = <obx_int.ModelEntity>[
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(24, 1587911745613924851),
-            name: 'storageAvatarUrl',
-            type: 9,
-            flags: 0)
+            id: const obx_int.IdUid(25, 1647309744716182507),
+            name: 'avatarUrlId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(22, 4114011577197460593),
+            relationTarget: 'AvatarSchema')
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
@@ -1084,6 +1093,50 @@ final _entities = <obx_int.ModelEntity>[
             flags: 0)
       ],
       relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(15, 4417930423291522853),
+      name: 'AvatarSchema',
+      lastPropertyId: const obx_int.IdUid(7, 5523065103723291533),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 7553462146497420169),
+            name: 'id',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 7482136887230985726),
+            name: 'filename',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 4810335174985901758),
+            name: 'type',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(4, 4853669120031463893),
+            name: 'originalName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 3030577530822843578),
+            name: 'size',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 9052787735625126901),
+            name: 'storagePath',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(7, 5523065103723291533),
+            name: 'format',
+            type: 9,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[])
 ];
 
@@ -1122,8 +1175,8 @@ Future<obx.Store> openStore(
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
-      lastEntityId: const obx_int.IdUid(14, 6280608446849716047),
-      lastIndexId: const obx_int.IdUid(18, 6950994221071042799),
+      lastEntityId: const obx_int.IdUid(15, 4417930423291522853),
+      lastIndexId: const obx_int.IdUid(22, 4114011577197460593),
       lastRelationId: const obx_int.IdUid(3, 3890529047290256024),
       lastSequenceId: const obx_int.IdUid(0, 0),
       retiredEntityUids: const [],
@@ -1156,7 +1209,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
         2438072337347281185,
         8248546896119713239,
         8332970354446350412,
-        8514792318594586124
+        8514792318594586124,
+        6260728955754184572,
+        2176023859036612036,
+        1753036967240176705,
+        9168525270307115470,
+        1587911745613924851
       ],
       retiredRelationUids: const [],
       modelVersion: 5,
@@ -1348,7 +1406,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
         }),
     ConversationSchema: obx_int.EntityDefinition<ConversationSchema>(
         model: _entities[2],
-        toOneRelations: (ConversationSchema object) => [object.lastMessage],
+        toOneRelations: (ConversationSchema object) =>
+            [object.lastMessage, object.recipientAvatar],
         toManyRelations: (ConversationSchema object) => {},
         getId: (ConversationSchema object) => object.id,
         setId: (ConversationSchema object, int id) {
@@ -1359,21 +1418,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final serverIdOffset = object.serverId == null
               ? null
               : fbb.writeString(object.serverId!);
-          final storeSettingsOffset = object.storeSettings == null
-              ? null
-              : fbb.writeString(object.storeSettings!);
           final recipientIdOffset = fbb.writeString(object.recipientId);
           final recipientNameOffset = fbb.writeString(object.recipientName);
           final recipientLevelOffset = fbb.writeString(object.recipientLevel);
-          final storagerecipientAvatarOffset =
-              object.storagerecipientAvatar == null
-                  ? null
-                  : fbb.writeString(object.storagerecipientAvatar!);
-          fbb.startTable(17);
+          fbb.startTable(19);
           fbb.addInt64(0, object.id);
           fbb.addOffset(1, localStatusOffset);
           fbb.addOffset(2, serverIdOffset);
-          fbb.addOffset(3, storeSettingsOffset);
           fbb.addInt64(4, object.messageCount);
           fbb.addInt64(5, object.lastActivity.millisecondsSinceEpoch);
           fbb.addOffset(6, recipientIdOffset);
@@ -1384,8 +1435,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addInt64(11, object.createdAt.millisecondsSinceEpoch);
           fbb.addInt64(12, object.updatedAt.millisecondsSinceEpoch);
           fbb.addBool(13, object.acceptTopic);
-          fbb.addOffset(14, storagerecipientAvatarOffset);
           fbb.addInt64(15, object.lastMessage.targetId);
+          fbb.addBool(16, object.allowInvites);
+          fbb.addInt64(17, object.recipientAvatar.targetId);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -1396,6 +1448,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
               const fb.Int64Reader().vTableGetNullable(buffer, rootOffset, 20);
           final acceptTopicParam =
               const fb.BoolReader().vTableGet(buffer, rootOffset, 30, false);
+          final allowInvitesParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 36, false);
           final createdAtParam = DateTime.fromMillisecondsSinceEpoch(
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 26, 0));
           final updatedAtParam = DateTime.fromMillisecondsSinceEpoch(
@@ -1417,6 +1471,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
                   .vTableGet(buffer, rootOffset, 24, '');
           final object = ConversationSchema(
               acceptTopic: acceptTopicParam,
+              allowInvites: allowInvitesParam,
               createdAt: createdAtParam,
               updatedAt: updatedAtParam,
               messageCount: messageCountParam,
@@ -1430,17 +1485,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 .vTableGet(buffer, rootOffset, 6, '')
             ..serverId = const fb.StringReader(asciiOptimization: true)
                 .vTableGetNullable(buffer, rootOffset, 8)
-            ..storeSettings = const fb.StringReader(asciiOptimization: true)
-                .vTableGetNullable(buffer, rootOffset, 10)
             ..lastReadAt = lastReadAtValue == null
                 ? null
-                : DateTime.fromMillisecondsSinceEpoch(lastReadAtValue)
-            ..storagerecipientAvatar =
-                const fb.StringReader(asciiOptimization: true)
-                    .vTableGetNullable(buffer, rootOffset, 32);
+                : DateTime.fromMillisecondsSinceEpoch(lastReadAtValue);
           object.lastMessage.targetId =
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 34, 0);
           object.lastMessage.attach(store);
+          object.recipientAvatar.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 38, 0);
+          object.recipientAvatar.attach(store);
           return object;
         }),
     FollowerSchema: obx_int.EntityDefinition<FollowerSchema>(
@@ -1833,7 +1886,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         }),
     UniverSchema: obx_int.EntityDefinition<UniverSchema>(
         model: _entities[7],
-        toOneRelations: (UniverSchema object) => [],
+        toOneRelations: (UniverSchema object) => [object.logo, object.baner],
         toManyRelations: (UniverSchema object) => {},
         getId: (UniverSchema object) => object.id,
         setId: (UniverSchema object, int id) {
@@ -1852,16 +1905,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
               ? null
               : fbb.writeString(object.storeRules!);
           final localStatusOffset = fbb.writeString(object.localStatus);
-          final storageLogoOffset = object.storageLogo == null
-              ? null
-              : fbb.writeString(object.storageLogo!);
-          final storageBanerOffset = object.storageBaner == null
-              ? null
-              : fbb.writeString(object.storageBaner!);
           final expertiseLevelREquiredOffset =
               fbb.writeString(object.expertiseLevelREquired);
           final codeOfConductOffset = fbb.writeString(object.codeOfConduct);
-          fbb.startTable(25);
+          fbb.startTable(27);
           fbb.addInt64(0, object.id);
           fbb.addOffset(1, serverIdOffset);
           fbb.addOffset(2, nameOffset);
@@ -1874,8 +1921,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addInt64(12, object.createdAt.millisecondsSinceEpoch);
           fbb.addInt64(13, object.updateAt.millisecondsSinceEpoch);
           fbb.addOffset(14, localStatusOffset);
-          fbb.addOffset(15, storageLogoOffset);
-          fbb.addOffset(16, storageBanerOffset);
           fbb.addInt64(17, object.numberOfMember);
           fbb.addInt64(18, object.numberOfProject);
           fbb.addInt64(19, object.numberOfModerator);
@@ -1883,6 +1928,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addInt64(21, object.mediaCount);
           fbb.addOffset(22, expertiseLevelREquiredOffset);
           fbb.addOffset(23, codeOfConductOffset);
+          fbb.addInt64(24, object.logo.targetId);
+          fbb.addInt64(25, object.baner.targetId);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -1896,12 +1943,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final descriptionParam =
               const fb.StringReader(asciiOptimization: true)
                   .vTableGet(buffer, rootOffset, 10, '');
-          final storageBanerParam =
-              const fb.StringReader(asciiOptimization: true)
-                  .vTableGetNullable(buffer, rootOffset, 36);
-          final storageLogoParam =
-              const fb.StringReader(asciiOptimization: true)
-                  .vTableGetNullable(buffer, rootOffset, 34);
           final statusParam = const fb.StringReader(asciiOptimization: true)
               .vTableGet(buffer, rootOffset, 16, '');
           final visibilityParam = const fb.StringReader(asciiOptimization: true)
@@ -1936,8 +1977,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final object = UniverSchema(
               name: nameParam,
               description: descriptionParam,
-              storageBaner: storageBanerParam,
-              storageLogo: storageLogoParam,
               status: statusParam,
               visibility: visibilityParam,
               createdBy: createdByParam,
@@ -1957,12 +1996,17 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 .vTableGetNullable(buffer, rootOffset, 6)
             ..localStatus = const fb.StringReader(asciiOptimization: true)
                 .vTableGet(buffer, rootOffset, 32, '');
-
+          object.logo.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 52, 0);
+          object.logo.attach(store);
+          object.baner.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 54, 0);
+          object.baner.attach(store);
           return object;
         }),
     UserSchema: obx_int.EntityDefinition<UserSchema>(
         model: _entities[8],
-        toOneRelations: (UserSchema object) => [],
+        toOneRelations: (UserSchema object) => [object.avatarUrl],
         toManyRelations: (UserSchema object) => {},
         getId: (UserSchema object) => object.id,
         setId: (UserSchema object, int id) {
@@ -1983,10 +2027,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
                   object.skills!.map(fbb.writeString).toList(growable: false));
           final levelOffset = fbb.writeString(object.level);
           final localStatusOffset = fbb.writeString(object.localStatus);
-          final storageAvatarUrlOffset = object.storageAvatarUrl == null
-              ? null
-              : fbb.writeString(object.storageAvatarUrl!);
-          fbb.startTable(25);
+          fbb.startTable(26);
           fbb.addInt64(0, object.id);
           fbb.addOffset(1, serverIdOffset);
           fbb.addOffset(2, usernameOffset);
@@ -2008,7 +2049,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addInt64(20, object.updatedAt.millisecondsSinceEpoch);
           fbb.addInt64(21, object.lastLogin.millisecondsSinceEpoch);
           fbb.addOffset(22, localStatusOffset);
-          fbb.addOffset(23, storageAvatarUrlOffset);
+          fbb.addInt64(24, object.avatarUrl.targetId);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -2076,10 +2117,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
             ..serverId = const fb.StringReader(asciiOptimization: true)
                 .vTableGetNullable(buffer, rootOffset, 6)
             ..localStatus = const fb.StringReader(asciiOptimization: true)
-                .vTableGet(buffer, rootOffset, 48, '')
-            ..storageAvatarUrl = const fb.StringReader(asciiOptimization: true)
-                .vTableGetNullable(buffer, rootOffset, 50);
-
+                .vTableGet(buffer, rootOffset, 48, '');
+          object.avatarUrl.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 52, 0);
+          object.avatarUrl.attach(store);
           return object;
         }),
     TopicSchema: obx_int.EntityDefinition<TopicSchema>(
@@ -2293,6 +2334,59 @@ obx_int.ModelDefinition getObjectBoxModel() {
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 28, 0);
           object.user.attach(store);
           return object;
+        }),
+    AvatarSchema: obx_int.EntityDefinition<AvatarSchema>(
+        model: _entities[14],
+        toOneRelations: (AvatarSchema object) => [],
+        toManyRelations: (AvatarSchema object) => {},
+        getId: (AvatarSchema object) => object.id,
+        setId: (AvatarSchema object, int id) {
+          object.id = id;
+        },
+        objectToFB: (AvatarSchema object, fb.Builder fbb) {
+          final filenameOffset = fbb.writeString(object.filename);
+          final typeOffset = fbb.writeString(object.type);
+          final originalNameOffset = fbb.writeString(object.originalName);
+          final storagePathOffset = fbb.writeString(object.storagePath);
+          final formatOffset = fbb.writeString(object.format);
+          fbb.startTable(8);
+          fbb.addInt64(0, object.id);
+          fbb.addOffset(1, filenameOffset);
+          fbb.addOffset(2, typeOffset);
+          fbb.addOffset(3, originalNameOffset);
+          fbb.addInt64(4, object.size);
+          fbb.addOffset(5, storagePathOffset);
+          fbb.addOffset(6, formatOffset);
+          fbb.finish(fbb.endTable());
+          return object.id;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final typeParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 8, '');
+          final filenameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 6, '');
+          final formatParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 16, '');
+          final originalNameParam =
+              const fb.StringReader(asciiOptimization: true)
+                  .vTableGet(buffer, rootOffset, 10, '');
+          final sizeParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 12, 0);
+          final storagePathParam =
+              const fb.StringReader(asciiOptimization: true)
+                  .vTableGet(buffer, rootOffset, 14, '');
+          final object = AvatarSchema(
+              type: typeParam,
+              filename: filenameParam,
+              format: formatParam,
+              originalName: originalNameParam,
+              size: sizeParam,
+              storagePath: storagePathParam)
+            ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+
+          return object;
         })
   };
 
@@ -2448,57 +2542,58 @@ class ConversationSchema_ {
   static final serverId =
       obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[2]);
 
-  /// See [ConversationSchema.storeSettings].
-  static final storeSettings =
-      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[3]);
-
   /// See [ConversationSchema.messageCount].
   static final messageCount =
-      obx.QueryIntegerProperty<ConversationSchema>(_entities[2].properties[4]);
+      obx.QueryIntegerProperty<ConversationSchema>(_entities[2].properties[3]);
 
   /// See [ConversationSchema.lastActivity].
   static final lastActivity =
-      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[5]);
+      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[4]);
 
   /// See [ConversationSchema.recipientId].
   static final recipientId =
-      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[6]);
+      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[5]);
 
   /// See [ConversationSchema.recipientName].
   static final recipientName =
-      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[7]);
+      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[6]);
 
   /// See [ConversationSchema.lastReadAt].
   static final lastReadAt =
-      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[8]);
+      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[7]);
 
   /// See [ConversationSchema.recipientReputationScore].
   static final recipientReputationScore =
-      obx.QueryIntegerProperty<ConversationSchema>(_entities[2].properties[9]);
+      obx.QueryIntegerProperty<ConversationSchema>(_entities[2].properties[8]);
 
   /// See [ConversationSchema.recipientLevel].
   static final recipientLevel =
-      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[10]);
+      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[9]);
 
   /// See [ConversationSchema.createdAt].
   static final createdAt =
-      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[11]);
+      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[10]);
 
   /// See [ConversationSchema.updatedAt].
   static final updatedAt =
-      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[12]);
+      obx.QueryDateProperty<ConversationSchema>(_entities[2].properties[11]);
 
   /// See [ConversationSchema.acceptTopic].
   static final acceptTopic =
-      obx.QueryBooleanProperty<ConversationSchema>(_entities[2].properties[13]);
-
-  /// See [ConversationSchema.storagerecipientAvatar].
-  static final storagerecipientAvatar =
-      obx.QueryStringProperty<ConversationSchema>(_entities[2].properties[14]);
+      obx.QueryBooleanProperty<ConversationSchema>(_entities[2].properties[12]);
 
   /// See [ConversationSchema.lastMessage].
   static final lastMessage =
       obx.QueryRelationToOne<ConversationSchema, MessageSchema>(
+          _entities[2].properties[13]);
+
+  /// See [ConversationSchema.allowInvites].
+  static final allowInvites =
+      obx.QueryBooleanProperty<ConversationSchema>(_entities[2].properties[14]);
+
+  /// See [ConversationSchema.recipientAvatar].
+  static final recipientAvatar =
+      obx.QueryRelationToOne<ConversationSchema, AvatarSchema>(
           _entities[2].properties[15]);
 }
 
@@ -2817,41 +2912,41 @@ class UniverSchema_ {
   static final localStatus =
       obx.QueryStringProperty<UniverSchema>(_entities[7].properties[11]);
 
-  /// See [UniverSchema.storageLogo].
-  static final storageLogo =
-      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[12]);
-
-  /// See [UniverSchema.storageBaner].
-  static final storageBaner =
-      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[13]);
-
   /// See [UniverSchema.numberOfMember].
   static final numberOfMember =
-      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[14]);
+      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[12]);
 
   /// See [UniverSchema.numberOfProject].
   static final numberOfProject =
-      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[15]);
+      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[13]);
 
   /// See [UniverSchema.numberOfModerator].
   static final numberOfModerator =
-      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[16]);
+      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[14]);
 
   /// See [UniverSchema.numberOfExpert].
   static final numberOfExpert =
-      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[17]);
+      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[15]);
 
   /// See [UniverSchema.mediaCount].
   static final mediaCount =
-      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[18]);
+      obx.QueryIntegerProperty<UniverSchema>(_entities[7].properties[16]);
 
   /// See [UniverSchema.expertiseLevelREquired].
   static final expertiseLevelREquired =
-      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[19]);
+      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[17]);
 
   /// See [UniverSchema.codeOfConduct].
   static final codeOfConduct =
-      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[20]);
+      obx.QueryStringProperty<UniverSchema>(_entities[7].properties[18]);
+
+  /// See [UniverSchema.logo].
+  static final logo = obx.QueryRelationToOne<UniverSchema, AvatarSchema>(
+      _entities[7].properties[19]);
+
+  /// See [UniverSchema.baner].
+  static final baner = obx.QueryRelationToOne<UniverSchema, AvatarSchema>(
+      _entities[7].properties[20]);
 }
 
 /// [UserSchema] entity fields to define ObjectBox queries.
@@ -2940,9 +3035,9 @@ class UserSchema_ {
   static final localStatus =
       obx.QueryStringProperty<UserSchema>(_entities[8].properties[20]);
 
-  /// See [UserSchema.storageAvatarUrl].
-  static final storageAvatarUrl =
-      obx.QueryStringProperty<UserSchema>(_entities[8].properties[21]);
+  /// See [UserSchema.avatarUrl].
+  static final avatarUrl = obx.QueryRelationToOne<UserSchema, AvatarSchema>(
+      _entities[8].properties[21]);
 }
 
 /// [TopicSchema] entity fields to define ObjectBox queries.
@@ -3071,4 +3166,35 @@ class ParticipantSchema_ {
   /// See [ParticipantSchema.updatedAt].
   static final updatedAt =
       obx.QueryDateProperty<ParticipantSchema>(_entities[13].properties[14]);
+}
+
+/// [AvatarSchema] entity fields to define ObjectBox queries.
+class AvatarSchema_ {
+  /// See [AvatarSchema.id].
+  static final id =
+      obx.QueryIntegerProperty<AvatarSchema>(_entities[14].properties[0]);
+
+  /// See [AvatarSchema.filename].
+  static final filename =
+      obx.QueryStringProperty<AvatarSchema>(_entities[14].properties[1]);
+
+  /// See [AvatarSchema.type].
+  static final type =
+      obx.QueryStringProperty<AvatarSchema>(_entities[14].properties[2]);
+
+  /// See [AvatarSchema.originalName].
+  static final originalName =
+      obx.QueryStringProperty<AvatarSchema>(_entities[14].properties[3]);
+
+  /// See [AvatarSchema.size].
+  static final size =
+      obx.QueryIntegerProperty<AvatarSchema>(_entities[14].properties[4]);
+
+  /// See [AvatarSchema.storagePath].
+  static final storagePath =
+      obx.QueryStringProperty<AvatarSchema>(_entities[14].properties[5]);
+
+  /// See [AvatarSchema.format].
+  static final format =
+      obx.QueryStringProperty<AvatarSchema>(_entities[14].properties[6]);
 }
