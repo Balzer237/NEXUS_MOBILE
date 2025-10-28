@@ -8,10 +8,11 @@ class Setting extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
 
-      body: Padding(
-          padding: EdgeInsets.only(top: 16),
+      body: SafeArea(
+        child: Padding(
+        padding: EdgeInsets.only(top: 16),
         child: Profilsection(),
-      ),
+      ),)
     );
   }
 }

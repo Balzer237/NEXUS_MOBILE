@@ -1,10 +1,31 @@
-// To parse this JSON data, do
-//
-//     final welcome = welcomeFromJson(jsonString);
 
 import 'dart:convert';
 
 import 'package:nexus_mobile1/domain/entities/avatar.entity.dart';
+
+
+enum LevelUser {
+  NOVICE ,
+ACTIF ,
+EXPERT ,
+GARDIEN ,
+}
+ enum NexusUserTitle {
+  DORMANT ,
+  AWAKENED ,
+  SEEKER ,
+  BINDER,
+  ARCHITEC ,
+  GUARDIAN ,
+  ASCENDANT ,
+  ORIGIN ,
+}
+ enum StateUser {
+  ACTIVE ,
+  INACTIVE ,
+  SUSPENDED,
+  SUPRIMER,
+}
 
 UserEntity welcomeFromJson(String str) => UserEntity.fromJson(json.decode(str));
 
@@ -18,7 +39,7 @@ class UserEntity {
   String state;
   late String bio;
   late List<String> skills;
-  String level;
+  LevelUser level;
   int univerJointNumber;
   int followerCount;
   int followingCOunt;
@@ -63,7 +84,9 @@ class UserEntity {
     state: json["state"],
     bio: json["bio"]??null,
     skills: List<String>.from(json["skills"].map((x) => x))??[],
-    level: json["level"],
+    level: LevelUser.values.firstWhere((e)=>e.toString().split('.').last==json["level"],
+
+    ) ,
     univerJointNumber: json["univerJointNumber"],
     followerCount: json["followerCount"],
     followingCOunt: json["followingCOunt"],
@@ -86,7 +109,7 @@ class UserEntity {
     "state": state,
     "bio": bio,
     "skills": List<dynamic>.from(skills.map((x) => x)),
-    "level": level,
+    "level": level.toString().split('.').last,
     "univerJointNumber": univerJointNumber,
     "followerCount": followerCount,
     "followingCOunt": followingCOunt,

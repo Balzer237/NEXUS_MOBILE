@@ -69,7 +69,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
         "limit":limit,
         "page":page,
       };
-      final follower = await dio.get('users/followers' ,queryParameters:query);
+      final follower = await dio.get('/users/followers' ,queryParameters:query);
       List<UserEntity> user=[];
       for(Map<String,dynamic>json in follower.data){
         user.add(UserEntity.fromJson(json));
@@ -88,7 +88,7 @@ class DioRepositoryImplementation implements UserRepositoryInterface{
         "limit":limit,
         "page":page,
       };
-      final following = await dio.get('users/followings' ,queryParameters:query);
+      final following = await dio.get('/users/followings' ,queryParameters:query);
       List<UserEntity> user=[];
       for(Map<String,dynamic>json in following.data){
          user.add(UserEntity.fromJson(json));

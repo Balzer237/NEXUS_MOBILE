@@ -41,6 +41,7 @@ class _ProfilsectionState extends State<Profilsection> {
   getUser()async{
     final UserEntity userData =await AppSharedPreference.getUserInfo();
     print('user data ${userData.email} ${userData.avatarUrl} ${userData.toJson()}');
+
     setState(() {
       user= userData;
       });

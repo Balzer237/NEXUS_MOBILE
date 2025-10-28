@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:nexus_mobile1/auther/configuration/urlConfig.dart';
+import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
 import 'package:nexus_mobile1/domain/entities/userEntity.dart';
 import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
+import 'package:nexus_mobile1/presentation/controllers/userController.dart';
 import 'package:nexus_mobile1/presentation/widgets/profil/allProjectUser.dart';
 import 'package:nexus_mobile1/presentation/widgets/profil/userFollower.dart';
 import 'package:nexus_mobile1/presentation/widgets/profil/userFollowings.dart';
-
+import 'package:nexus_mobile1/presentation/widgets/userLevelBage.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:get/get.dart';
 class Profildetail extends StatefulWidget {
   const Profildetail({super.key});
 
@@ -12,137 +17,182 @@ class Profildetail extends StatefulWidget {
   State<Profildetail> createState() => _ProfildetailState();
 }
 
-class _ProfildetailState extends State<Profildetail>  with SingleTickerProviderStateMixin {
+class _ProfildetailState extends State<Profildetail> with SingleTickerProviderStateMixin {
   late TabController tabController;
   UserEntity? user;
-  getUser()async{
-    final UserEntity userData =await AppSharedPreference.getUserInfo();
-    print('user data ${userData.email} ${userData.avatarUrl} ${userData.toJson()}');
-    setState(() {
-      user= userData;
-    });
+  final UserController userController = Get.put(UserController());
+
+  getUser() async {
+    final UserEntity u = await AppSharedPreference.getUserInfo();
+    setState(() => user = u);
+    userController.getMe(userId: u.id);
+    if(CheckConnectivity.isConnected){
+      print('connectivity ${CheckConnectivity.isConnected}');
+      final UserEntity second = await AppSharedPreference.getUserInfo();
+      setState(() => user = second);
+    }
   }
 
   @override
   void initState() {
     super.initState();
     getUser();
-    tabController = TabController(length: 3, vsync: this);
 
+    tabController = TabController(length: 3, vsync: this);
   }
+
   @override
   Widget build(BuildContext context) {
+    if (user == null) {
+      return Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       body: SafeArea(
-          child:  Padding(
-            padding: EdgeInsets.all(16),
-            child: NestedScrollView(
-                headerSliverBuilder: (context,boxIsScrolled) {
-                  return [
-                    SliverAppBar(
-                      pinned: true,
-                      title: boxIsScrolled?Row(children: [Text(user!.username), Container(child: Text("${user!.reputationScore}"),)],):null,
-                      expandedHeight: 200,
-                      flexibleSpace: FlexibleSpaceBar(
-                        background: Container(
-                          width: double.infinity,
-                          color: Colors.transparent,
+        child: NestedScrollView(
+          headerSliverBuilder: (context, boxIsScrolled) {
+            return [
+              SliverAppBar(
+                pinned: true,
+                expandedHeight: 230,
+                backgroundColor: Colors.white,
+                elevation: 0,
+                centerTitle: true,
+                title: boxIsScrolled
+                    ? Text(user!.username, style: Theme.of(context).textTheme.titleMedium)
+                    : Text(user!.username,style: TextStyle(color: Colors.black),),
+                flexibleSpace: FlexibleSpaceBar(
+                  background: Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20),
+                        child: Align(
+                          alignment: Alignment.center,
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              ClipRRect(
-                                child: Container(
-                                  width: 80,
-                                  height: 80,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      color: Colors.red
-                                  ),
-                                ),
+                              CachedNetworkImage(
+                              imageUrl: "${UrlConfig.BaseUrlImage()}/${user!.avatarUrl?.filename}",
+                              imageBuilder: (context,provider){
+                                return CircleAvatar(
+                                  radius: 40,
+                                  backgroundImage: provider,
+                                );
+                              },
+                              placeholder: (context,url){
+                                return CircleAvatar(
+                                  radius: 40,
+                                  backgroundColor: Colors.grey.shade300,
+                                  child: CircularProgressIndicator(strokeWidth: 2,),
+                                );
+                              },
+                              errorWidget: (context,url,error){
+                                return CircleAvatar(
+                                  radius: 40,
+                                  backgroundColor: Colors.grey.shade300,
+                                );
+                              },
                               ),
-                              SizedBox(height: 12,),
-                              Text(user!.username,style: Theme.of(context).textTheme.bodyLarge,),
-                              SizedBox(height: 12,),
-                              Text(user!.email,style: Theme.of(context).textTheme.bodyLarge,),
+                              SizedBox(height: 12),
 
-                              Text("Creer le ${user!.createdAt.toLocal()}",style: Theme.of(context).textTheme.bodyLarge,),
-
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: SizedBox(height: 16,),
-                    ),
-                    SliverToBoxAdapter(
-                      child:  Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16)
-                        ),
-                        child: Column(
-                          children: [
-                            Align(child: Text('Statistiques'),alignment: Alignment.topLeft,),
-                            SizedBox(height: 12,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('${user!.followerCount} Follower(s)'),
-                                Text('${user!.followingCOunt} Following(s)'),
-                                Text('${user!.univerJointNumber} Univer(s) rejoin'),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('${user!.likeTotalCount} Like(s)'),
-                                Text('${user!.wikiPartisipation} Contribution(s) au wiki'),
-                                Text('${user!.projectsCount} Project(s) total realise'),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('${user!.projectActifCount} Project(s) enCours'),
-                                Text('${user!.helpGivenCount} Aide(s) apporte'),
-                              ],
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                    SliverPersistentHeader(
-                        pinned: true,
-                        delegate: _TabBarDelegate(
-                          TabBar(
-                            dividerColor: Colors.transparent,
-                            controller: tabController,
-                            tabs: const [
-                              Tab(text: "Projects"),
-                              Tab(text: "Followers"),
-                              Tab(text: "Followings"),
+                              Text(user!.email, style: TextStyle(color: Colors.grey)),
+                              SizedBox(height: 4),
+                              Text("Membre depuis ${user!.createdAt.toLocal().toString().split(' ').first}",
+                                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
                             ],
                           ),
                         )
-                    )
+                      ),
+                      Positioned(
+                        right: 4,
+                          bottom: 0,
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 16,right: 16),
+                            child:  Userlevelbage(level: user!.level),
+                          )
+                      )
+                    ],
+                  )
+                ),
+              ),
 
-                  ];
-                },
-                body: TabBarView(
+              // ---- Stats Box ----
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Container(
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: Colors.white,
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _statItem("Followers", user!.followerCount),
+                            _statItem("Followings", user!.followingCOunt),
+                            _statItem("Univers", user!.univerJointNumber),
+                          ],
+                        ),
+                        SizedBox(height: 14),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _statItem("Likes", user!.likeTotalCount),
+                            _statItem("Wiki", user!.wikiPartisipation),
+                            _statItem("Projets", user!.projectsCount),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              // ---- TabBar au milieu ----
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _TabBarDelegate(
+                  TabBar(
                     controller: tabController,
-                    children: [
-                      Allprojectuser(),
-                      Userfollower(),
-                      Userfollowings(),
-                    ]
-                )
-            ),
-          )
-      )
+                    labelColor: Colors.black,
+                    dividerColor: Colors.grey.shade300,
+                    tabs: const [
+                      Tab(text: "Projects"),
+                      Tab(text: "Followers"),
+                      Tab(text: "Followings"),
+                    ],
+                  ),
+                ),
+              ),
+            ];
+          },
 
+          body: TabBarView(
+            controller: tabController,
+            children: const [
+              Allprojectuser(),
+              Userfollower(),
+              Userfollowings(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
+  Widget _statItem(String label, int value) {
+    return Column(
+      children: [
+        Text("$value", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+        SizedBox(height: 4),
+        Text(label, style: TextStyle(color: Colors.grey.shade600)),
+      ],
     );
   }
 }
@@ -152,11 +202,15 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
   _TabBarDelegate(this.tabBar);
 
   @override
-  Widget build(context, shrinkOffset, overlapsContent) => Container(color: Colors.white, child: tabBar);
+  Widget build(context, shrinkOffset, overlapsContent) =>
+      Container(color: Colors.white, child: tabBar);
+
   @override
   double get maxExtent => tabBar.preferredSize.height;
+
   @override
   double get minExtent => tabBar.preferredSize.height;
+
   @override
   bool shouldRebuild(oldDelegate) => false;
 }

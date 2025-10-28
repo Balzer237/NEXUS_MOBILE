@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nexus_mobile1/auther/utils/onlyneVerification.dart';
+import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/chatService.dart';
+import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
 import 'package:nexus_mobile1/presentation/pages/echange.dart';
 import 'package:nexus_mobile1/presentation/pages/setting.dart';
 import 'package:nexus_mobile1/presentation/pages/univers.dart';
@@ -12,6 +15,12 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+
+  @override
+  void initState() {
+    super.initState();
+     }
+
   int currentIndex= 0;
 final AllPages=[
   Univers(),

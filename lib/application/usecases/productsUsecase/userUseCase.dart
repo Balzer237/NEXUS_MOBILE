@@ -27,6 +27,15 @@ class UserUsecase{
       return e;
     }
   }
+  getMe({required String userId})async{
+    try{
+
+      final user = await repository.getUserById(id: userId);
+      return user;
+    }catch(e){
+      return e;
+    }
+  }
   login({required String email, required String password})async{
     try{
       final response = await repository.loggin(email: email, password: password);

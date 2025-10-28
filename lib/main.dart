@@ -42,18 +42,19 @@ verifyAuthStatus()async{
 @override
   void initState() {
     super.initState();
-   if(isAllreadyAuth)CheckConnectivity.subscribeToConnectionResult(onReconnexion: uploadOnConnexion());
     verifyAuthStatus();
-  }
+    CheckConnectivity.subscribeToConnectionResult(onReconnexion: uploadOnConnexion);
 
-  uploadOnConnexion()async{
-    //chatService.initSocketConnection();
-      ChatService().handleNetworkReconnect();
-      print('1111');
-      final lastMessageDate= await AppSharedPreference.getLastMessageDate();
-      ChatService().getAllPendingMessage(after: lastMessageDate);
-      print('2222');
-  }
+}
+uploadOnConnexion()async{
+
+  await chatService.initSocketConnection();
+  await Future.wait([
+  chatService.handleNetworkReconnect(),
+  chatService.getAllPendingMessage(after:  await AppSharedPreference.getLastMessageDate())
+  ]);
+
+}
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {

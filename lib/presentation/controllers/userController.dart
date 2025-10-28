@@ -2,7 +2,6 @@
 import 'package:get/get.dart';
 import 'package:nexus_mobile1/application/usecases/productsUsecase/userUseCase.dart';
 import 'package:nexus_mobile1/domain/entities/userEntity.dart';
-import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/dioUniverRepositoryImplementation.dart';
 import 'package:nexus_mobile1/infrastructure/repositoryImplementation/dio/dioUserRepositoryImplementation.dart';
 import 'package:nexus_mobile1/infrastructure/sharePreference/appSharedPref.dart';
 import 'package:nexus_mobile1/presentation/pages/homePage.dart';
@@ -33,6 +32,20 @@ class UserController extends GetxController{
       userByIdIsLoading.value = false;
     }
   }
+    getMe({required String userId})async{
+    try{
+      userByIdIsLoading.value = true;
+      final user = await usecase.getUserById(userId: userId);
+      AppSharedPreference.saveUserInfo(user);
+      return user;
+    }catch(e){
+      return e;
+    }finally{
+      userByIdIsLoading.value = false;
+    }
+  }
+
+
    login({required String email, required String password})async{
     try{
       loginIsLoading.value = true;

@@ -34,9 +34,9 @@ class ChatService implements ChatServiceInterface {
   late IO.Socket socket;
 
   /// ---- SOCKET ----
-  void initSocketConnection() {
+  Future initSocketConnection() async{
     print('initiation du socket');
-    final token = AppSharedPreference.getToken();
+    final token =await AppSharedPreference.getToken();
     print('le token $token');
     socket = IO.io(
       '${UrlConfig.BaseUrl()}/chat/${token.toString()}',

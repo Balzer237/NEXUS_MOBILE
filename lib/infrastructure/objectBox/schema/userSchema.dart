@@ -68,7 +68,7 @@ class UserSchema{
     return UserSchema(username: entity.username,
         email: entity.email,
         state: entity.state,
-        level: entity.level,
+        level: "${entity.level}",
         univerJointNumber: entity.univerJointNumber,
         followerCount: entity.followerCount,
         followingCOunt: entity.followingCOunt,
