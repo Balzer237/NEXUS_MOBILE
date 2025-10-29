@@ -10,7 +10,7 @@ class TopicSchema{
   int id=0;
 
   String serverId;
-  String? localStatus = EntitiesStatus.PENDING as String;
+  String? localStatus = "${EntitiesStatus.PENDING}";
 
   @Property(type: PropertyType.date)
   DateTime createdAt;

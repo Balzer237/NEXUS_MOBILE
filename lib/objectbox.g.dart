@@ -1446,6 +1446,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final rootOffset = buffer.derefObject(0);
           final lastReadAtValue =
               const fb.Int64Reader().vTableGetNullable(buffer, rootOffset, 20);
+          final localStatusParam =
+              const fb.StringReader(asciiOptimization: true)
+                  .vTableGet(buffer, rootOffset, 6, '');
           final acceptTopicParam =
               const fb.BoolReader().vTableGet(buffer, rootOffset, 30, false);
           final allowInvitesParam =
@@ -1470,6 +1473,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
               const fb.StringReader(asciiOptimization: true)
                   .vTableGet(buffer, rootOffset, 24, '');
           final object = ConversationSchema(
+              localStatus: localStatusParam,
               acceptTopic: acceptTopicParam,
               allowInvites: allowInvitesParam,
               createdAt: createdAtParam,
@@ -1481,8 +1485,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
               recipientReputationScore: recipientReputationScoreParam,
               recipientLevel: recipientLevelParam)
             ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-            ..localStatus = const fb.StringReader(asciiOptimization: true)
-                .vTableGet(buffer, rootOffset, 6, '')
             ..serverId = const fb.StringReader(asciiOptimization: true)
                 .vTableGetNullable(buffer, rootOffset, 8)
             ..lastReadAt = lastReadAtValue == null

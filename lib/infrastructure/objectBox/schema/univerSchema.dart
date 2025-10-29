@@ -15,7 +15,7 @@ class UniverSchema{
   @Id()
   int id=0;
 
-  String localStatus = EntitiesStatus.PENDING as String;
+  String localStatus = "${EntitiesStatus.PENDING}";
   String? serverId;
   String name;
   String description;

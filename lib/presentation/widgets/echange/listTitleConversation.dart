@@ -16,33 +16,28 @@ final ConversationSchema conversation;
         imageUrl: "${UrlConfig.BaseUrlImage()}/${conversation.recipientAvatar.target?.filename}",
         imageBuilder: (context,provider){
           return CircleAvatar(
-            radius: 20,
+            radius: 25,
             backgroundImage: provider,
           );
         },
         placeholder: (context,url){
           return CircleAvatar(
-            radius: 20,
+            radius: 25,
             backgroundColor: Colors.grey.shade300,
             child: CircularProgressIndicator(strokeWidth: 2,),
           );
         },
         errorWidget: (context,url,error){
           return CircleAvatar(
-            radius: 20,
+            radius: 25,
             backgroundColor: Colors.grey.shade300,
           );
         },
       ),
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(conversation.recipientName,style: Theme.of(context).textTheme.bodyLarge,),
-          Text(conversation.lastActivity.toLocal().toString(),style: TextStyle(color: Colors.grey.shade400)),
-        ],
-      ),
-      subtitle: Text(conversation.lastMessage.target!.content,style: TextStyle(color: Colors.grey.shade400),),
-      trailing: Icon(Icons.more_vert),
+      title:  Text(conversation.recipientName,style: Theme.of(context).textTheme.bodyLarge,),
+      subtitle: Text(conversation.lastMessage.target!.content??'',style: TextStyle(color: Colors.grey.shade700),),
+      trailing:Text("${conversation.lastMessage.target!.createdAt}",style: TextStyle(color: Colors.grey.shade700),textAlign: TextAlign.start,),
+
     );
   }
 }

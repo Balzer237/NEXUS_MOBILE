@@ -13,7 +13,7 @@ class COnversationEntity {
   DateTime lastActivity;
   String recipientId;
   String recipientName;
-  AvatarEntity recipientAvatar;
+  AvatarEntity? recipientAvatar;
   int recipientReputation_score;
   String recipientLevel;
   bool acceptTopic;
@@ -39,11 +39,11 @@ class COnversationEntity {
   factory COnversationEntity.fromJson(Map<String, dynamic> json) {
    return  COnversationEntity(
      id: json["id"],
-     updatedAt:json["updatedAt"],
-     createdAt:json["createdAt"],
-       acceptTopic:json["acceptTopic"],
-     recipientAvatar: AvatarEntity.fromJson(json["recipientAvatar"]),
-     allowInvites: json["allowInvites"],
+     updatedAt:DateTime.parse(json["updatedAt"]),
+     createdAt:DateTime.parse(json["createdAt"]),
+       acceptTopic:json["acceptTopic"] ?? false,
+     recipientAvatar:json["recipientAvatar"]!=null? AvatarEntity.fromJson(json["recipientAvatar"]):null,
+     allowInvites: json["allowInvites"]??false,
      lastActivity: DateTime.parse(json["lastActivity"]),
      messageCount: json["messageCount"],
      recipientName: json["recipientName"],
@@ -63,7 +63,7 @@ class COnversationEntity {
     "lastActivity": lastActivity.toIso8601String(),
     "recipientId": recipientId,
     "recipientName": recipientName,
-    "recipientAvatar": recipientAvatar.toJson(),
+    "recipientAvatar": recipientAvatar?.toJson(),
     "recipientReputation_score": recipientReputation_score,
     "recipientLevel": recipientLevel,
   };

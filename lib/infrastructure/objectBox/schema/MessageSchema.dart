@@ -41,6 +41,7 @@ class MessageSchema {
      this.conversation,
     this.replyTo,
     this.topicId,
+    this.serverId,
     required this.localStatus,
     required this.content,
     required this.type,
@@ -51,7 +52,8 @@ class MessageSchema {
   });
 
   factory MessageSchema.fromEntity(MessageEntity entity){
-    MessageSchema schema = new  MessageSchema(
+    MessageSchema schema = MessageSchema(
+      serverId: entity.id,
       conversation:entity.conversation,
       receiverId: entity.receiver,
       content: entity.content,
@@ -59,14 +61,11 @@ class MessageSchema {
       status: entity.status,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
-      localStatus: EntitiesStatus.SEND as String, // si c'est une enum
+      localStatus: "${EntitiesStatus.SEND}", // si c'est une enum
     );
-
     schema.author.target = UserSchema.fromEntity( entity.author);
     schema.readBy.addAll(entity.readBy !=null?entity.readBy.map((r)=>ReadBy.fromEntity(r)):[]);
     schema.attachments.addAll(entity.attachments.map((a)=>Attachments.fromEntity(a)));
-    schema.serverId=entity.id;
-
     return schema;
   }
 }

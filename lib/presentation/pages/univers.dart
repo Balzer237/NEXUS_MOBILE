@@ -64,7 +64,7 @@ class _UniversState extends State<Univers> with SingleTickerProviderStateMixin {
               pinned: true,
               delegate: _TabBarDelegate(
                 TabBar(
-                  dividerColor: Colors.transparent,
+                  dividerColor: Colors.grey.shade400,
                   controller: tabController,
                   tabs: const [
                     Tab(text: "Nexus Univers Community"),

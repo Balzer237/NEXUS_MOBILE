@@ -21,15 +21,12 @@ class _MyHomePageState extends State<MyHomePage> {
   late final ConversationController conversationController;
   late DateTime lastSyncDate ;
 
-  getLastSyncDate()async{
-    conversationController.syncConversations(startDate: await AppSharedPreference.getLastMessageDate());
-  }
+
   @override
   void initState() {
     super.initState();
     conversationController = Get.put(ConversationController(chatService));
-    WidgetsBinding.instance.addPostFrameCallback((_)=>getLastSyncDate());
-  }
+     }
 
   int currentIndex= 0;
 final AllPages=[

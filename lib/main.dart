@@ -51,10 +51,8 @@ uploadOnConnexion()async{
   await chatService.initSocketConnection();
   await Future.wait([
   chatService.handleNetworkReconnect(),
-  chatService.getAllPendingMessage(after:  await AppSharedPreference.getLastMessageDate())
   ]);
-
-}
+ }
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {

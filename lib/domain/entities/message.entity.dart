@@ -50,7 +50,7 @@ class MessageEntity {
     conversation: json["conversationId"],
     topicId: json['topicId'],
     content: json["content"],
-    isDeleteFor:json['isDeleteFor']??[],
+    isDeleteFor:List<String>.from(json['isDeleteFor']),
     type: json["type"],
     receiver:json['receiver'],
     author: UserEntity.fromJson(json["author"]),

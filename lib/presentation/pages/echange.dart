@@ -25,7 +25,7 @@ class _EchangeState extends State<Echange> with SingleTickerProviderStateMixin{
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 1, vsync: this);
     conversationController = Get.put(ConversationController(chatService));
   }
   
@@ -74,11 +74,12 @@ class _EchangeState extends State<Echange> with SingleTickerProviderStateMixin{
                     pinned: true,
                     delegate: _TabBarDelegate(
                       TabBar(
-                        dividerColor: Colors.transparent,
+                        tabAlignment:TabAlignment.start,
+                        isScrollable:true,
+                        dividerColor: Colors.grey.shade400,
                         controller: tabController,
                         tabs: const [
                           Tab(text: "Tous"),
-                          Tab(text: "Auther"),
                         ],
                       ),
                     ),
@@ -89,7 +90,6 @@ class _EchangeState extends State<Echange> with SingleTickerProviderStateMixin{
                 controller: tabController,
                 children: [
                   Conversationpage(conversationController: conversationController,),
-                  Autherpage(),
                 ],
               ),
           ),

@@ -38,6 +38,7 @@ class ChatService implements ChatServiceInterface {
   Future initSocketConnection() async{
     print('initiation du socket');
     final token =await AppSharedPreference.getToken();
+    final lastSynchronization=await AppSharedPreference.getLastMessageDate();
     print('le token $token');
     socket = IO.io(
       '${UrlConfig.BaseUrl()}/chat',
@@ -50,7 +51,10 @@ class ChatService implements ChatServiceInterface {
     socket.connect();
     socket.onConnect((_) => {
       _listenIncomingMessages(),
+      _listenIncomingConversations(),
       _listenTypingEvents(),
+      syncConversations(startDate: lastSynchronization),
+      syncMessage(lastSyncDate:lastSynchronization),
     });
     socket.onDisconnect((_) => print(' Disconnected'));
     socket.onConnectError((err) => print(' Socket error: $err'));
@@ -106,6 +110,7 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
       print(' Nouveau message reçu : $data');
       AppSharedPreference.saveLastMessageDate(lastDate: DateTime.now());
       final entity = MessageEntity.fromJson(data);
+      print('lors du message , son entity $entity');
       try {
         final msg = MessageSchema.fromEntity(entity);
         // Sauvegarde locale
@@ -117,6 +122,11 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
         }else{
           print('exist pas.....');
           objectboxInstance.messageBox.put(msg);
+          var conver =objectboxInstance.conversationBox.query(ConversationSchema_.serverId.equals(msg.conversation!)).build().findFirst();
+          if(conver!=null){
+            conver.lastMessage.target = msg;
+            objectboxInstance.conversationBox.put(conver);
+          }
           _messageStreamController.add(msg);
         }
       } catch (e) {
@@ -124,19 +134,46 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
       }
     });
   }
-
-  Future<void> getAllPendingMessage({required DateTime after})async{
-    
-    if(CheckConnectivity.isConnected){
-      print('debut avec la date $after');
-      socket.emit('message:sync',{'lastSyncDate':"2025-10-26T07:04:16.034Z"});
-    }
-    print('not data for getPending message');
-
+  void  _listenIncomingConversations(){
+    final objectboxInstance = ObjectBoxService.instance;
+    socket.on('conversation:new', (data)  {
+      print(' Nouvelle conversation  reçu : $data');
+      final entity = COnversationEntity.fromJson(data);
+      print('lors de la conversation , son entity $entity');
+      try {
+        final cvr = ConversationSchema.fromEntity(entity);
+        // Sauvegarde locale
+        var exist = objectboxInstance.conversationBox.query(ConversationSchema_.serverId.equals(cvr.serverId??'')).build().findFirst();
+        if(exist!=null){
+          print('exist.....');
+          exist = cvr;
+          objectboxInstance.conversationBox.put(cvr);
+        }else{
+          print('exist pas.....');
+          objectboxInstance.conversationBox.put(cvr);
+        }
+      } catch (e) {
+        print(' Erreur parsing conversation entrante : $e');
+      }
+    });
   }
 
   /// ---- CONVERSATIONS ----
- Future<List<MessageSchema>> getOldMessageOfConversation({required String conversationId,required DateTime before, int? limit=50})async{
+
+  Stream<List<ConversationSchema>> watchConversations() {
+    final objectboxInstance = ObjectBoxService.instance;
+    final box = objectboxInstance.conversationBox;
+    final query = box.query(ConversationSchema_.lastMessage.notEquals(0)).order(ConversationSchema_.createdAt, flags: Order.descending);
+    final buildQuery = query;
+    return buildQuery.watch(triggerImmediately:true).map((query)=>query.find());
+  }
+  Future<void> syncConversations({ required DateTime startDate, int limit = 20}) async {
+    final DateTime lastSyncDate = startDate;
+    socket.emit('conversation:sync',{'lastSyncDate':'${lastSyncDate}'});
+  }
+
+  @override
+  Future<List<MessageSchema>> getOldMessageOfConversation({required String conversationId,required DateTime before, int? limit=50})async{
    final objectboxInstance = ObjectBoxService.instance;
     final dio = instanceDio.getDio();
     final query={
@@ -150,7 +187,7 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
       final List<MessageSchema> messageSch=[];
       for(MessageEntity m in messages){
         final messageSchema = MessageSchema(
-            localStatus: EntitiesStatus.SEND as String,
+            localStatus: "${EntitiesStatus.SEND}",
             content: m.content,
             type: m.type,
             status: m.status,
@@ -167,66 +204,22 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
       throw Exception('interna error ${e}');
     }
   }
+  @override
   joinConversation(String conversationId)async{
-    if (await CheckConnectivity.isConnected){
+    if ( CheckConnectivity.isConnected){
       print('ideeee ${conversationId}');
       socket.emit('conversation:join',{'conversationId':conversationId});
     }
   }
+  @override
   leaveConversation(String conversationId)async{
     if (await CheckConnectivity.isConnected){
       print('ideeee2222 ${conversationId}');
       socket.emit('conversation:leave',{'conversationId':conversationId});
     }
   }
-  Stream<List<ConversationSchema>> watchConversations() {
-    final objectboxInstance = ObjectBoxService.instance;
-    final box = objectboxInstance.conversationBox;
-    final query = box.query().order(ConversationSchema_.updatedAt, flags: Order.descending);
-    final buildQuery = query;
-    return buildQuery.watch(triggerImmediately:true).map((query)=>query.find());
-  }
 
-  Future<void> syncConversations({ required DateTime startDate, int limit = 20}) async {
-    final objectboxInstance = ObjectBoxService.instance;
-    final box = objectboxInstance.conversationBox;
-    print('debut de la synchronisation de la conversation');
-    if (await CheckConnectivity.isConnected) {
-      try {
-        final dio = instanceDio.getDio();
-        final queryParams = {
-          'limit': limit,
-         'before': startDate.toIso8601String(),
-        };
-        final result = await dio.get('/chat/user/conversations', queryParameters: queryParams);
-        final List data = result.data['data'];
-
-        for (var json in data) {
-          print('une conversation $json');
-          final entity = COnversationEntity.fromJson(json);
-          print('son entity $entity');
-          final schema = ConversationSchema(
-            createdAt: entity.createdAt,
-            updatedAt: entity.updatedAt,
-            messageCount: entity.messageCount,
-            lastActivity: entity.lastActivity,
-            recipientId: entity.recipientId,
-            recipientName: entity.recipientName,
-            recipientReputationScore: entity.recipientReputation_score,
-            recipientLevel: entity.recipientLevel,
-            acceptTopic: entity.acceptTopic,
-            allowInvites: entity.allowInvites,
-          )..serverId = entity.id;
-          schema.recipientAvatar.target= AvatarSchema.fromEntity(entity.recipientAvatar);
-          print('le schema final $schema');
-          box.put(schema);
-        }
-      } catch (e) {
-        print('Error fetching conversations: $e');
-      }
-    }
-  }
-
+  @override
   Future<void> deleteConversation(String conversationId) async {
     final objectboxInstance = ObjectBoxService.instance;
     final box = objectboxInstance.conversationBox;
@@ -247,7 +240,16 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
 
   /// ---- MESSAGES ----
   syncMessage({required DateTime lastSyncDate}){
-  socket.emit('message:sync',{lastSyncDate:lastSyncDate});
+  socket.emit('message:sync',{'lastSyncDate':'${lastSyncDate}'});
+  }
+  Stream<List<MessageSchema>> watchMessages(String conversationId) {
+    final objectboxInstance = ObjectBoxService.instance;
+    final box = objectboxInstance.messageBox;
+
+    final query = box.query(MessageSchema_.conversation.equals(conversationId))
+      ..order(MessageSchema_.createdAt, flags: Order.descending);
+
+    return query.watch(triggerImmediately: true).map((_)=>query.build().find());
   }
   void receivePendingMessageEvent() {
     final objectboxInstance = ObjectBoxService.instance;
@@ -269,15 +271,7 @@ print('lors de la reconnexion $pending, $toDelete,$toRead');
     });
   }
 
-  Stream<List<MessageSchema>> watchMessages(String conversationId) {
-    final objectboxInstance = ObjectBoxService.instance;
-    final box = objectboxInstance.messageBox;
 
-    final query = box.query(MessageSchema_.conversation.equals(conversationId))
-      ..order(MessageSchema_.createdAt, flags: Order.descending);
-
-    return query.watch(triggerImmediately: true).map((_)=>query.build().find());
-  }
 
   Future<MessageSchema> sendMessage({
     required UserEntity sender,

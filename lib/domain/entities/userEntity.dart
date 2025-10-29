@@ -37,8 +37,8 @@ class UserEntity {
   String email;
   AvatarEntity? avatarUrl;
   String state;
-  late String bio;
-  late List<String> skills;
+   String? bio;
+   List<String> skills;
   LevelUser level;
   int univerJointNumber;
   int followerCount;
@@ -82,7 +82,7 @@ class UserEntity {
     email: json["email"],
     avatarUrl:json["avatar"]!=null? AvatarEntity.fromJson(json["avatar"]):null,
     state: json["state"],
-    bio: json["bio"]??null,
+    bio: json["bio"]!=null? json["bio"]:null,
     skills: List<String>.from(json["skills"].map((x) => x))??[],
     level: LevelUser.values.firstWhere((e)=>e.toString().split('.').last==json["level"],
 
